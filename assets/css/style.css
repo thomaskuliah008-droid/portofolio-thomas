@@ -1,0 +1,554 @@
+/* VARIABEL WARNA REDUP HALUS (SOFT MUTED PALETTE) */
+:root {
+    /* Mode Redup Terang (Soft Warm Grey - seperti tampilan Gemini siang yang lembut) */
+    --bg-main: #f8f9fa;
+    --bg-sidebar: #f0f4f9;
+    --bg-card: #ffffff;
+    --bg-hover: #e2e7ed;
+    --bg-active: #d3e3fd;
+    --text-active: #041e49;
+    --text-primary: #1f1f1f;
+    --text-secondary: #5f6368;
+    --border-subtle: rgba(0, 0, 0, 0.06);
+    --accent: #1a73e8;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Mode Redup Gelap (Soft Dim Dark - nyaman di mata tanpa hitam pekat) */
+body.dark-dim {
+    --bg-main: #131314;
+    --bg-sidebar: #1e1f20;
+    --bg-card: #1e1f20;
+    --bg-hover: #2c2d2e;
+    --bg-active: #004a77;
+    --text-active: #c2e7ff;
+    --text-primary: #e3e3e3;
+    --text-secondary: #9aa0a6;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --accent: #8ab4f8;
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR KIRI ================= */
+.sidebar {
+    width: 270px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease;
+    border-right: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar.collapsed {
+    width: 72px;
+}
+
+.sidebar.collapsed .label,
+.sidebar.collapsed .brand-title,
+.sidebar.collapsed .section-label,
+.sidebar.collapsed .user-info {
+    display: none;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 20px 8px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+.brand-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+/* Tombol Master (Selamat Datang) */
+.new-session-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 24px;
+}
+
+.new-session-btn:hover {
+    filter: brightness(0.96);
+}
+
+.new-session-btn.active {
+    background-color: var(--bg-active);
+    color: var(--text-active);
+}
+
+/* Menu Navigasi Pill */
+.section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0 14px 8px 14px;
+    letter-spacing: 0.3px;
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-hover);
+}
+
+.nav-item.active {
+    background-color: var(--bg-active);
+    color: var(--text-active);
+    font-weight: 600;
+}
+
+/* Bagian Bawah Sidebar */
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 16px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4285f4, #9b72cb);
+    color: white;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.user-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-nim {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ================= KONTEN KANAN & ANIMASI HALUS ================= */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+}
+
+.topbar-title {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.topbar-badge {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 16px;
+    background-color: var(--bg-sidebar);
+    color: var(--text-secondary);
+}
+
+.content-wrapper {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 32px 60px 32px;
+}
+
+/* Animasi Pergantian Laman (Smooth Fade + Slight Slide) */
+.page-view {
+    display: none;
+    opacity: 0;
+}
+
+.page-view.active {
+    display: block;
+    animation: smoothFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes smoothFadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gaya Laman Selamat Datang */
+.welcome-hero {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.gradient-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* Tambahan standar agar terbaca di semua browser */
+    display: inline-block; /* Memastikan elemen teks membaca lebar dengan pas */
+    margin-bottom: 12px;
+}
+
+.welcome-sub {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.welcome-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.quick-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.q-card {
+    background-color: var(--bg-sidebar);
+    padding: 20px;
+    border-radius: 18px;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.q-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--bg-hover);
+}
+
+.q-icon {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.q-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.q-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Gaya Konten Laman Dalam */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.soft-card {
+    background-color: var(--bg-card);
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    line-height: 1.6;
+}
+
+.soft-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.soft-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    background-color: var(--bg-sidebar);
+    color: var(--text-secondary);
+}
+
+.highlight-card {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.target-score {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+/* Responsif Layar Kecil */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        z-index: 100;
+        left: 0;
+    }
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+}
+
+/* ================= TAMBAHAN FOTO PROFIL & POSISI TENGAH ================= */
+.centered-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.centered-hero .welcome-desc {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-photo-wrapper {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-photo {
+    width: 400px;           /* Ukuran lebar foto (bisa diubah sesuai selera) */
+    height: 400px;          /* Ukuran tinggi foto */
+    object-fit: cover;
+    border-radius: 50%;     /* Membuat bentuk foto menjadi lingkaran */
+    border: 8px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.35s ease;
+}
+
+.profile-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Styling Foto Profil di Header Biodata */
+.biodata-header-flex {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.header-profile-photo {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+}
+
+/* Tata Letak Laman Biodata: Teks di Kiri, Foto di Kanan */
+.biodata-layout-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.biodata-text-side {
+    flex: 1;
+}
+
+.biodata-photo-side {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.biodata-large-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px; /* Ubah ke 50% jika ingin bentuknya lingkaran penuh */
+    border: 4px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.biodata-large-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Responsif untuk layar HP / Layar Kecil */
+@media (max-width: 768px) {
+    .biodata-layout-grid {
+        flex-direction: column-reverse; /* Di HP foto otomatis pindah ke atas teks */
+        text-align: center;
+    }
+    .biodata-text-side ul {
+        padding-left: 0 !important;
+    }
+}
+
+/* Tata Letak Dua Foto Atas & Bawah di Sisi Kanan Biodata */
+.biodata-photo-side-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Jarak antara foto atas dan bawah */
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.biodata-stacked-photo {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 16px; /* Bentuk sudut tumpul yang elegan */
+    border: 3px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.biodata-stacked-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Responsif untuk layar HP / Layar Kecil */
+@media (max-width: 768px) {
+    .biodata-layout-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .biodata-photo-side-stacked {
+        flex-direction: row; /* Di HP foto otomatis berjajar ke samping agar tidak terlalu panjang ke bawah */
+        justify-content: center;
+    }
+    .biodata-text-side ul {
+        padding-left: 0 !important;
+    }
+}
