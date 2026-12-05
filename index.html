@@ -3,55 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio - Thomas Prasetyo Setyanto</title>
+    <title>Selamat Datang - Thomas Prasetyo Setyanto</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="dim-theme">
 
     <div class="app-layout">
-        <!-- BILAH SAMPING KIRI (SIDEBAR ALA GEMINI) -->
+        <!-- BILAH SAMPING KIRI -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <button class="icon-btn" id="toggleSidebar" title="Ciutkan/Bentangkan Menu">
-                    ☰
-                </button>
+                <button class="icon-btn" id="toggleSidebar" title="Ciutkan/Bentangkan Menu">☰</button>
                 <span class="brand-title">Portofolio</span>
             </div>
 
-            <!-- Tombol Utama: Selamat Datang -->
             <div class="sidebar-top-action">
-                <button class="new-session-btn active" onclick="switchPage('welcome')">
+                <a href="index.html" class="new-session-btn active" style="text-decoration: none;">
                     <span class="icon">✦</span>
                     <span class="label">Selamat Datang</span>
-                </button>
+                </a>
             </div>
 
-            <!-- Daftar Menu / Laman Tujuan -->
             <div class="sidebar-section">
                 <p class="section-label">Menu Portofolio</p>
                 <nav class="nav-list">
-                    <button class="nav-item" onclick="switchPage('biodata')">
+                    <a href="biodata.html" class="nav-item" style="text-decoration: none;">
                         <span class="icon">👤</span>
                         <span class="label">Biodata Mahasiswa</span>
-                    </button>
-                    <button class="nav-item" onclick="switchPage('capaian')">
+                    </a>
+                    <a href="capaian.html" class="nav-item" style="text-decoration: none;">
                         <span class="icon">📚</span>
                         <span class="label">Capaian RPS</span>
-                    </button>
-                    <button class="nav-item" onclick="switchPage('teknis')">
+                    </a>
+                    <a href="teknis.html" class="nav-item" style="text-decoration: none;">
                         <span class="icon">💻</span>
                         <span class="label">Bukti Teknis & Koding</span>
-                    </button>
-                    <button class="nav-item" onclick="switchPage('nilai')">
+                    </a>
+                    <a href="nilai.html" class="nav-item" style="text-decoration: none;">
                         <span class="icon">🎯</span>
                         <span class="label">Prediksi Nilai</span>
-                    </button>
+                    </a>
                 </nav>
             </div>
 
-            <!-- Bagian Bawah Sidebar: Mode Redup & Profil -->
             <div class="sidebar-footer">
                 <button class="nav-item" id="toggleTheme">
                     <span class="icon" id="themeIcon">🌙</span>
@@ -68,164 +62,29 @@
             </div>
         </aside>
 
-        <!-- AREA KONTEN UTAMA DI SEBELAH KANAN -->
+        <!-- AREA KONTEN UTAMA -->
         <main class="main-content">
             <header class="topbar">
-                <div class="topbar-title" id="currentPageTitle">Selamat Datang</div>
+                <div class="topbar-title">Selamat Datang</div>
                 <div class="topbar-badge">Teknologi Elektromedis</div>
             </header>
 
             <div class="content-wrapper">
-                <!-- 1. LAMAN MASTER: SELAMAT DATANG! -->
-                <section id="welcome" class="page-view active">
+                <section class="page-view active">
                     <div class="welcome-hero centered-hero">
                         <h1 class="gradient-text">Halo, Selamat Datang!</h1>
                         <p class="welcome-sub">Saya <strong>Thomas Prasetyo Setyanto</strong> — Mahasiswa Teknologi Elektromedis, Universitas Sanata Dharma.</p>
                         <p class="welcome-desc">Portofolio akademik interaktif ini dirancang untuk mendokumentasikan seluruh capaian pembelajaran, proyek, serta pemenuhan kompetensi vokasi secara sistematis.</p>
 
-                        <!-- Bagian Foto Profil -->
                         <div class="profile-photo-wrapper">
                             <img src="assets/img/foto.png" alt="Foto Thomas Prasetyo Setyanto" class="profile-photo" onerror="this.src='https://via.placeholder.com/400?text=Foto+Profil'">
                         </div>
                     </div>
                 </section>
-
-                <!-- 2. LAMAN BIODATA -->
-                <section id="biodata" class="page-view">
-                    <div class="page-header biodata-header-flex">
-                        <img src="assets/img/foto.png" alt="Foto Thomas" class="header-profile-photo" onerror="this.src='https://via.placeholder.com/55?text=Foto'">
-                        <div>
-                            <h2>Biodata Mahasiswa</h2>
-                            <p>Informasi pribadi dan akademik mahasiswa.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="soft-card">
-                        <div class="biodata-layout-grid">
-                            <div class="biodata-text-side">
-                                <h3 style="margin-bottom: 12px; color: var(--accent);">Informasi Akademik & Pribadi</h3>
-                                <ul style="line-height: 2.2; padding-left: 20px; list-style-type: none;">
-                                    <li><strong>Nama Lengkap:</strong> Thomas Prasetyo Setyanto</li>
-                                    <li><strong>NIM:</strong> 261313008</li>
-                                    <li><strong>Program Studi:</strong> Teknologi Elektromedis</li>
-                                    <li><strong>Semester:</strong> 1 (Ganjil)</li>
-                                    <li><strong>Fakultas:</strong> Vokasi</li>
-                                    <li><strong>Universitas:</strong> Universitas Sanata Dharma</li>
-                                    <li><strong>Deskripsi:</strong> Berfokus pada pemeliharaan, kalibrasi, dan perancangan sistem peralatan medis berbasis mikrokontroler.</li>
-                                </ul>
-                            </div>
-
-                            <div class="biodata-photo-side-stacked">
-                                <img src="assets/img/foto.png" alt="Foto Atas" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Foto+1'">
-                                <img src="assets/img/usd.png" alt="Foto Bawah" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Logo+USD'">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. LAMAN CAPAIAN RPS -->
-                <section id="capaian" class="page-view">
-                    <div class="page-header">
-                        <h2>📚 Capaian Pembelajaran (RPS & Catatan)</h2>
-                        <p>Rincian kompetensi yang telah dipelajari beserta bukti fisik maupun digitalnya.</p>
-                    </div>
-                    <div class="cards-stack">
-                        <div class="soft-card">
-                            <h3>Modul 1: Dasar Keselamatan Alat Kesehatan</h3>
-                            <p>Memahami standar keamanan kelistrikan pada perangkat medis di lingkungan rumah sakit.</p>
-                            <span class="soft-badge">Bukti: Sertifikat & Laporan Praktikum</span>
-                        </div>
-                        <div class="soft-card">
-                            <h3>Modul 2: Sistem Sensor & Transduser Medis</h3>
-                            <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung.</p>
-                            <span class="soft-badge">Bukti: Simulasi Rangkaian Tinkercad</span>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. LAMAN BUKTI TEKNIS -->
-                <section id="teknis" class="page-view">
-                    <div class="page-header">
-                        <h2>💻 Bukti Program & Keterampilan Teknis</h2>
-                        <p>Dokumentasi teknis pengembangan sistem web portofolio mandiri.</p>
-                    </div>
-                    <div class="cards-stack">
-                        <div class="soft-card">
-                            <h3>Arsitektur & Bahasa Pemrograman</h3>
-                            <p>Website ini dirancang bersih dan responsif menggunakan <strong>HTML5, CSS3, dan JavaScript</strong> bergaya antarmuka modern (Gemini UI).</p>
-                        </div>
-                        <div class="soft-card">
-                            <h3>Hosting Publik via GitHub Pages</h3>
-                            <p>Dipublikasikan secara online agar dapat diakses kapan saja tanpa memerlukan server lokal tambahan.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. LAMAN PREDIKSI NILAI -->
-                <section id="nilai" class="page-view">
-                    <div class="page-header">
-                        <h2>🎯 Prediksi Nilai yang Diharapkan</h2>
-                        <p>Evaluasi objektif berdasarkan kelengkapan tugas dan penguasaan materi.</p>
-                    </div>
-                    <div class="soft-card highlight-card">
-                        <div class="target-label">Target Nilai Akhir</div>
-                        <div class="target-score">A (Sangat Memuaskan)</div>
-                        <p class="target-reason">Didasarkan pada ketepatan penyelesaian penugasan, keaktifan praktikum, dan kualitas portofolio yang komprehensif.</p>
-                    </div>
-                </section>
-
             </div>
         </main>
     </div>
 
-    <!-- Skrip JavaScript Pengganti Halaman (SPA-like) -->
-    <script>
-    function switchPage(targetId) {
-        // Update tombol aktif di sidebar
-        const navButtons = document.querySelectorAll('[onclick^="switchPage"]');
-        navButtons.forEach(btn => {
-            if(btn.getAttribute('onclick').includes(targetId)) {
-                btn.classList.add('active');
-            } else {
-                btn.classList.remove('active');
-            }
-        });
-
-        // Update judul di topbar
-        const titleMap = {
-            'welcome': 'Selamat Datang',
-            'biodata': 'Biodata Mahasiswa',
-            'capaian': 'Capaian Pembelajaran (RPS)',
-            'teknis': 'Bukti Program & Teknis',
-            'nilai': 'Prediksi & Evaluasi Nilai'
-        };
-        document.getElementById('currentPageTitle').textContent = titleMap[targetId];
-
-        // Tampilkan laman yang dipilih, sembunyikan yang lain
-        const pages = document.querySelectorAll('.page-view');
-        pages.forEach(page => {
-            if (page.id === targetId) {
-                page.classList.add('active');
-            } else {
-                page.classList.remove('active');
-            }
-        });
-    }
-
-    // Toggle Sidebar & Theme
-    document.addEventListener('DOMContentLoaded', () => {
-        const sidebar = document.getElementById('sidebar');
-        document.getElementById('toggleSidebar').addEventListener('click', () => {
-            sidebar.classList.toggle('collapsed');
-        });
-
-        document.getElementById('toggleTheme').addEventListener('click', () => {
-            document.body.classList.toggle('dark-dim');
-            const isDark = document.body.classList.contains('dark-dim');
-            document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
-            document.getElementById('themeText').textContent = isDark ? 'Mode Redup Terang' : 'Mode Redup Gelap';
-        });
-    });
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
