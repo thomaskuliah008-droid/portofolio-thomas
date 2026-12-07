@@ -1,40 +1,32 @@
-/* ==========================================================
-   GEMINI-INSPIRED PORTFOLIO DESIGN SYSTEM
-   Soft, Modern, Elegant & Easy on the Eyes
-   ========================================================== */
-
+/* VARIABEL WARNA REDUP HALUS (SOFT MUTED PALETTE) */
 :root {
-    /* Mode Redup Terang (Soft Warm Grey) */
-    --bg-main: #f8f9fc;
-    --bg-navbar: rgba(248, 249, 252, 0.85);
+    /* Mode Redup Terang (Soft Warm Grey - seperti tampilan Gemini siang yang lembut) */
+    --bg-main: #f8f9fa;
+    --bg-sidebar: #f0f4f9;
     --bg-card: #ffffff;
-    --bg-hover: #edf2f7;
-    --bg-active: #e2e8f0;
-    --text-active: #1a73e8;
-    --text-primary: #1f2937;
-    --text-secondary: #4b5563;
+    --bg-hover: #e2e7ed;
+    --bg-active: #d3e3fd;
+    --text-active: #041e49;
+    --text-primary: #1f1f1f;
+    --text-secondary: #5f6368;
     --border-subtle: rgba(0, 0, 0, 0.06);
     --accent: #1a73e8;
-    --accent-gradient: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.03);
-    --shadow-hover: 0 14px 35px rgba(26, 115, 232, 0.08);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
 
+/* Mode Redup Gelap (Soft Dim Dark - nyaman di mata tanpa hitam pekat) */
 body.dark-dim {
-    /* Mode Redup Gelap (Soft Dim Dark - Nyaman di Mata) */
-    --bg-main: #121316;
-    --bg-navbar: rgba(18, 19, 22, 0.85);
-    --bg-card: #1a1c23;
-    --bg-hover: #23262e;
-    --bg-active: #222b3a;
-    --text-active: #8ab4f8;
-    --text-primary: #f3f4f6;
-    --text-secondary: #9ca3af;
-    --border-subtle: rgba(255, 255, 255, 0.06);
+    --bg-main: #131314;
+    --bg-sidebar: #1e1f20;
+    --bg-card: #1e1f20;
+    --bg-hover: #2c2d2e;
+    --bg-active: #004a77;
+    --text-active: #c2e7ff;
+    --text-primary: #e3e3e3;
+    --text-secondary: #9aa0a6;
+    --border-subtle: rgba(255, 255, 255, 0.07);
     --accent: #8ab4f8;
-    --accent-gradient: linear-gradient(135deg, #8ab4f8, #b192e8, #f0959f);
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.2);
-    --shadow-hover: 0 14px 35px rgba(138, 180, 248, 0.12);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 * {
@@ -49,332 +41,431 @@ body {
     color: var(--text-primary);
     transition: background-color 0.4s ease, color 0.4s ease;
     overflow-x: hidden;
-    
-    /* Aksen Gradien Halus Latar Belakang ala Gemini AI */
-    background-image: 
-        radial-gradient(circle at 10% 10%, rgba(66, 133, 244, 0.03) 0%, transparent 40%),
-        radial-gradient(circle at 90% 90%, rgba(155, 114, 203, 0.03) 0%, transparent 40%);
-    background-attachment: fixed;
 }
 
-/* ================= TOP NAVBAR (KANAN ATAS) ================= */
-.top-navbar {
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR KIRI ================= */
+.sidebar {
+    width: 270px;
+    background-color: var(--bg-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 12px;
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s ease;
+    border-right: 1px solid var(--border-subtle);
     position: sticky;
     top: 0;
-    z-index: 1000;
-    background-color: var(--bg-navbar);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 0 36px;
-    height: 72px;
+    height: 100vh;
+}
+
+.sidebar.collapsed {
+    width: 72px;
+}
+
+.sidebar.collapsed .label,
+.sidebar.collapsed .brand-title,
+.sidebar.collapsed .section-label,
+.sidebar.collapsed .user-info {
+    display: none;
+}
+
+.sidebar-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    transition: background-color 0.4s ease, border-color 0.4s ease;
+    gap: 12px;
+    padding: 4px 8px 20px 8px;
 }
 
-.nav-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    text-decoration: none;
-    color: var(--text-primary);
-    transition: opacity 0.2s ease;
-}
-
-.nav-brand:hover {
-    opacity: 0.85;
-}
-
-.avatar {
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    cursor: pointer;
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: var(--accent-gradient);
-    color: white;
-    font-weight: 600;
-    font-size: 0.95rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.25);
+    transition: background 0.25s ease;
 }
 
-.brand-info {
-    display: flex;
-    flex-direction: column;
+.icon-btn:hover {
+    background-color: var(--bg-hover);
 }
 
 .brand-title {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-weight: 700;
-    font-size: 1.02rem;
-    letter-spacing: -0.2px;
-}
-
-.brand-sub {
-    font-size: 0.75rem;
-    color: var(--text-secondary);
-}
-
-/* Daftar Menu di Kanan */
-.nav-menu-right {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    height: 100%;
-}
-
-.top-nav-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 100%;
-    text-decoration: none;
-    color: var(--text-secondary);
-    font-size: 0.88rem;
-    font-weight: 500;
-    transition: color 0.25s ease;
-    cursor: pointer;
-    background: none;
-    border: none;
-    font-family: inherit;
-    padding: 0 4px;
-}
-
-.top-nav-link:hover,
-.top-nav-link.active {
+    font-weight: 600;
+    font-size: 1.1rem;
     color: var(--text-primary);
 }
 
-/* Animasi Underline Berwarna Bergradasi */
-.top-nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0%;
-    height: 3px;
-    background: var(--accent-gradient);
-    border-radius: 3px 3px 0 0;
-    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.top-nav-link:hover::after,
-.top-nav-link.active::after {
+/* Tombol Master (Selamat Datang) */
+.new-session-btn {
     width: 100%;
-}
-
-/* ================= DROPDOWN KEMAMPUAN MAHASISWA ================= */
-.nav-dropdown {
-    position: relative;
-    height: 100%;
     display: flex;
     align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 24px;
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin-bottom: 24px;
 }
 
-.dropdown-panel {
-    position: absolute;
-    top: 72px;
-    right: 0;
-    min-width: 230px;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 16px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-    padding: 8px;
+.new-session-btn:hover {
+    filter: brightness(0.96);
+}
+
+.new-session-btn.active {
+    background-color: var(--bg-active);
+    color: var(--text-active);
+}
+
+/* Menu Navigasi Pill */
+.section-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 0 14px 8px 14px;
+    letter-spacing: 0.3px;
+}
+
+.nav-list {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.nav-dropdown:hover .dropdown-panel {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.dropdown-item {
+.nav-item {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     padding: 10px 14px;
-    border-radius: 12px;
-    text-decoration: none;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
     color: var(--text-primary);
-    font-size: 0.86rem;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
 }
 
-.dropdown-item:hover {
+.nav-item:hover {
     background-color: var(--bg-hover);
-    transform: translateX(3px);
 }
 
-.dropdown-item.active {
+.nav-item.active {
     background-color: var(--bg-active);
     color: var(--text-active);
     font-weight: 600;
 }
 
-/* Tombol Ganti Tema */
-.theme-toggle-btn {
-    background-color: var(--bg-hover);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-primary);
-    width: 38px;
-    height: 38px;
+/* Bagian Bawah Sidebar */
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: 16px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    cursor: pointer;
+    background: linear-gradient(135deg, #4285f4, #9b72cb);
+    color: white;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    transition: transform 0.25s ease, background-color 0.25s ease;
+    flex-shrink: 0;
 }
 
-.theme-toggle-btn:hover {
-    transform: scale(1.1) rotate(15deg);
-    background-color: var(--bg-active);
+.user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
 }
 
-/* ================= KONTEN UTAMA ================= */
+.user-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-nim {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ================= KONTEN KANAN & ANIMASI HALUS ================= */
 .main-content {
-    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
-.content-wrapper {
-    max-width: 920px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 40px 24px 80px 24px;
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
 }
 
-.page-view {
-    display: block;
-    animation: smoothFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes smoothFadeSlide {
-    0% { opacity: 0; transform: translateY(14px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
-
-.welcome-hero { margin-top: 10px; margin-bottom: 45px; }
-
-.gradient-text {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 2.8rem;
-    font-weight: 700;
-    background: var(--accent-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: inline-block;
-    margin-bottom: 12px;
-    letter-spacing: -0.5px;
-}
-
-.welcome-sub { font-size: 1.15rem; color: var(--text-primary); margin-bottom: 12px; font-weight: 500; }
-.welcome-desc { color: var(--text-secondary); line-height: 1.7; max-width: 680px; font-size: 0.98rem; }
-
-.quick-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 18px;
-}
-
-.q-card {
-    background-color: var(--bg-card);
-    padding: 22px;
-    border-radius: 20px;
-    cursor: pointer;
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-soft);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.q-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--accent);
-}
-
-.q-icon { font-size: 1.6rem; margin-bottom: 12px; }
-.q-card h3 { font-size: 1.02rem; margin-bottom: 6px; font-weight: 600; }
-.q-card p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.6; }
-
-.page-header { margin-bottom: 28px; }
-.page-header h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.7rem; margin-bottom: 6px; letter-spacing: -0.3px; }
-.page-header p { color: var(--text-secondary); font-size: 0.96rem; }
-
-.cards-stack { display: flex; flex-direction: column; gap: 18px; }
-
-.soft-card {
-    background-color: var(--bg-card);
-    padding: 26px;
-    border-radius: 20px;
-    border: 1px solid var(--border-subtle);
-    box-shadow: var(--shadow-soft);
-    line-height: 1.7;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.soft-card:hover {
-    box-shadow: var(--shadow-hover);
-}
-
-.soft-card h3 { font-size: 1.12rem; margin-bottom: 10px; color: var(--accent); font-weight: 600; }
-
-.soft-badge {
-    display: inline-block;
-    margin-top: 14px;
-    padding: 6px 14px;
-    border-radius: 14px;
-    font-size: 0.82rem;
-    background-color: var(--bg-hover);
+.topbar-title {
+    font-size: 0.95rem;
     color: var(--text-secondary);
     font-weight: 500;
 }
 
-.highlight-card { text-align: center; padding: 45px 24px; }
-.target-score {
+.topbar-badge {
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    border-radius: 16px;
+    background-color: var(--bg-sidebar);
+    color: var(--text-secondary);
+}
+
+.content-wrapper {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 32px 60px 32px;
+}
+
+/* Animasi Pergantian Laman (Smooth Fade + Slight Slide) */
+.page-view {
+    display: none;
+    opacity: 0;
+}
+
+.page-view.active {
+    display: block;
+    animation: smoothFadeSlide 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes smoothFadeSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gaya Laman Selamat Datang */
+.welcome-hero {
+    margin-top: 30px;
+    margin-bottom: 40px;
+}
+
+.gradient-text {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 3.5rem;
+    font-size: 2.6rem;
     font-weight: 700;
-    background: var(--accent-gradient);
+    background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin: 12px 0;
+    background-clip: text; /* Tambahan standar agar terbaca di semua browser */
+    display: inline-block; /* Memastikan elemen teks membaca lebar dengan pas */
+    margin-bottom: 12px;
 }
 
-/* Styling Foto Biodata & Profil */
-.centered-hero { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.profile-photo-wrapper { margin-top: 32px; display: flex; justify-content: center; }
+.welcome-sub {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.welcome-desc {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.quick-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.q-card {
+    background-color: var(--bg-sidebar);
+    padding: 20px;
+    border-radius: 18px;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.q-card:hover {
+    transform: translateY(-3px);
+    background-color: var(--bg-hover);
+}
+
+.q-icon {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+.q-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.q-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Gaya Konten Laman Dalam */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.soft-card {
+    background-color: var(--bg-card);
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+    line-height: 1.6;
+}
+
+.soft-card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+    color: var(--accent);
+}
+
+.soft-badge {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    background-color: var(--bg-sidebar);
+    color: var(--text-secondary);
+}
+
+.highlight-card {
+    text-align: center;
+    padding: 40px 24px;
+}
+
+.target-score {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+/* Responsif Layar Kecil */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        z-index: 100;
+        left: 0;
+    }
+    .sidebar.collapsed {
+        transform: translateX(-100%);
+    }
+}
+
+/* ================= TAMBAHAN FOTO PROFIL & POSISI TENGAH ================= */
+.centered-hero {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.centered-hero .welcome-desc {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.profile-photo-wrapper {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+}
+
 .profile-photo {
-    width: 320px; height: 320px; object-fit: cover; border-radius: 50%;
-    border: 8px solid var(--bg-card); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    width: 400px;           /* Ukuran lebar foto (bisa diubah sesuai selera) */
+    height: 400px;          /* Ukuran tinggi foto */
+    object-fit: cover;
+    border-radius: 50%;     /* Membuat bentuk foto menjadi lingkaran */
+    border: 8px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
+    display: block;
+    margin: 0 auto;
     transition: transform 0.35s ease;
 }
-.profile-photo:hover { transform: scale(1.02); }
 
+.profile-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Styling Foto Profil di Header Biodata */
 .biodata-header-flex {
     display: flex;
     align-items: center;
-    gap: 18px;
-    margin-bottom: 28px;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .header-profile-photo {
-    width: 60px;
-    height: 60px;
+    width: 55px;
+    height: 55px;
     object-fit: cover;
     border-radius: 50%;
     border: 2px solid var(--accent);
@@ -382,33 +473,82 @@ body {
     flex-shrink: 0;
 }
 
-.biodata-layout-grid { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-.biodata-text-side { flex: 1; }
-.biodata-photo-side-stacked { display: flex; flex-direction: column; gap: 16px; flex-shrink: 0; }
-.biodata-stacked-photo {
-    width: 145px; height: 145px; object-fit: cover; border-radius: 18px;
-    border: 3px solid var(--bg-card); box-shadow: var(--shadow-soft);
+/* Tata Letak Laman Biodata: Teks di Kiri, Foto di Kanan */
+.biodata-layout-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.biodata-text-side {
+    flex: 1;
+}
+
+.biodata-photo-side {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.biodata-large-photo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px; /* Ubah ke 50% jika ingin bentuknya lingkaran penuh */
+    border: 4px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
     transition: transform 0.3s ease;
 }
-.biodata-stacked-photo:hover { transform: scale(1.03); }
 
-/* Responsif Layar HP */
-@media (max-width: 900px) {
-    .top-navbar {
-        padding: 12px 18px;
-        height: auto;
-        flex-wrap: wrap;
-        gap: 12px;
+.biodata-large-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Responsif untuk layar HP / Layar Kecil */
+@media (max-width: 768px) {
+    .biodata-layout-grid {
+        flex-direction: column-reverse; /* Di HP foto otomatis pindah ke atas teks */
+        text-align: center;
     }
-    .nav-menu-right {
-        flex-wrap: wrap;
-        gap: 12px;
-        width: 100%;
-        justify-content: space-between;
+    .biodata-text-side ul {
+        padding-left: 0 !important;
     }
-    .top-nav-link { height: 36px; }
-    .dropdown-panel { top: 40px; left: 0; right: auto; }
-    .biodata-layout-grid { flex-direction: column-reverse; text-align: center; }
-    .biodata-photo-side-stacked { flex-direction: row; justify-content: center; }
-    .gradient-text { font-size: 2.2rem; }
+}
+
+/* Tata Letak Dua Foto Atas & Bawah di Sisi Kanan Biodata */
+.biodata-photo-side-stacked {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Jarak antara foto atas dan bawah */
+    flex-shrink: 0;
+    align-items: center;
+}
+
+.biodata-stacked-photo {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 16px; /* Bentuk sudut tumpul yang elegan */
+    border: 3px solid var(--bg-sidebar);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.biodata-stacked-photo:hover {
+    transform: scale(1.03);
+}
+
+/* Responsif untuk layar HP / Layar Kecil */
+@media (max-width: 768px) {
+    .biodata-layout-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .biodata-photo-side-stacked {
+        flex-direction: row; /* Di HP foto otomatis berjajar ke samping agar tidak terlalu panjang ke bawah */
+        justify-content: center;
+    }
+    .biodata-text-side ul {
+        padding-left: 0 !important;
+    }
 }
