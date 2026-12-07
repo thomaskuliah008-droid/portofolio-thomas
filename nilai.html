@@ -9,63 +9,44 @@
 </head>
 <body class="dim-theme">
 
-    <div class="app-layout">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <button class="icon-btn" id="toggleSidebar" title="Ciutkan/Bentangkan Menu">☰</button>
-                <span class="brand-title">Portofolio</span>
-            </div>
+  <!-- TOP NAVBAR KANAN ATAS -->
+<header class="top-navbar">
+    <a href="index.html" class="nav-brand">
+        <div class="avatar">T</div>
+        <div class="brand-info">
+            <span class="brand-title">Thomas Prasetyo</span>
+            <span class="brand-sub">Teknologi Elektromedis • 261313008</span>
+        </div>
+    </a>
 
-            <div class="sidebar-top-action">
-                <a href="index.html" class="new-session-btn" style="text-decoration: none;">
-                    <span class="icon">✦</span>
-                    <span class="label">Selamat Datang</span>
-                </a>
-            </div>
+    <nav class="nav-menu-right">
+        <a href="index.html" class="top-nav-link">Selamat Datang</a>
+        <a href="biodata.html" class="top-nav-link">Biodata</a>
 
-            <div class="sidebar-section">
-                <p class="section-label">Menu Portofolio</p>
-                <nav class="nav-list">
-                    <a href="biodata.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">👤</span>
-                        <span class="label">Biodata Mahasiswa</span>
-                    </a>
-                    <a href="keperluan-akademik.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">📋</span>
-                        <span class="label">Keperluan Akademik</span>
-                    </a>
-                    <a href="kemampuan-general.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">🌟</span>
-                        <span class="label">Kemampuan General</span>
-                    </a>
-                    <a href="kemampuan-akademik.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">🎓</span>
-                        <span class="label">Kemampuan Akademik</span>
-                    </a>
-                    <a href="kemampuan-lain.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">🛠️</span>
-                        <span class="label">Kemampuan Lain-lain</span>
-                    </a>
-                    <a href="capaian.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">📚</span>
-                        <span class="label">Capaian RPS</span>
-                    </a>
-                    <a href="teknis.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">💻</span>
-                        <span class="label">Bukti Teknis & Koding</span>
-                    </a>
-                    <a href="nilai.html" class="nav-item" style="text-decoration: none;">
-                        <span class="icon">🎯</span>
-                        <span class="label">Prediksi Nilai</span>
-                    </a>
-                </nav>
+        <!-- MENU DROPDOWN: KEMAMPUAN MAHASISWA -->
+        <div class="nav-dropdown">
+            <button type="button" class="top-nav-link" style="background: none; border: none; cursor: pointer; font: inherit; color: inherit;">
+                <span>Kemampuan Mahasiswa</span>
+                <span style="font-size: 10px;">▼</span>
+            </button>
+            <div class="dropdown-panel">
+                <a href="kemampuan-general.html" class="dropdown-item">🌟 Kemampuan General</a>
+                <a href="kemampuan-akademik.html" class="dropdown-item">🎓 Kemampuan Akademik</a>
+                <a href="kemampuan-lain.html" class="dropdown-item">🛠️ Kemampuan Lain-lain</a>
             </div>
+        </div>
 
-            <div class="sidebar-footer">
-                <button class="nav-item" id="toggleTheme">
-                    <span class="icon" id="themeIcon">🌙</span>
-                    <span class="label" id="themeText">Mode Redup Gelap</span>
-                </button>
+        <a href="capaian.html" class="top-nav-link">Capaian RPS</a>
+        <a href="teknis.html" class="top-nav-link">Bukti Teknis</a>
+        <a href="keperluan-akademik.html" class="top-nav-link">Keperluan Akademik</a>
+        <a href="nilai.html" class="top-nav-link">Prediksi Nilai</a>
+
+        <!-- Tombol Ganti Tema -->
+        <button type="button" class="theme-toggle-btn" id="toggleTheme" title="Ganti Tema">
+            <span id="themeIcon">🌙</span>
+        </button>
+    </nav>
+</header>
 
                 <div class="user-profile-pill">
                     <div class="avatar">T</div>
