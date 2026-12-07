@@ -9,7 +9,7 @@
 </head>
 <body class="dim-theme">
 
-   <!-- TOP NAVBAR KANAN ATAS -->
+    <!-- TOP NAVBAR KANAN ATAS -->
     <header class="top-navbar">
         <a href="index.html" class="nav-brand">
             <div class="avatar">T</div>
@@ -36,7 +36,7 @@
                 </div>
             </div>
 
-            <a href="capaian.html" class="top-nav-link">Capaian RPS</a>
+            <a href="capaian.html" class="top-nav-link active">Capaian RPS</a>
             <a href="teknis.html" class="top-nav-link">Bukti Teknis</a>
             <a href="keperluan-akademik.html" class="top-nav-link">Keperluan Akademik</a>
             <a href="nilai.html" class="top-nav-link">Prediksi Nilai</a>
@@ -48,80 +48,95 @@
         </nav>
     </header>
 
-        <main class="main-content">
-            <header class="topbar">
-                <div class="topbar-title">Capaian Pembelajaran (RPS)</div>
-                <div class="topbar-badge">Teknologi Elektromedis</div>
-            </header>
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">Capaian Pembelajaran (RPS)</div>
+            <div class="topbar-badge">Teknologi Elektromedis</div>
+        </header>
 
-            <div class="content-wrapper">
-                <section class="page-view active">
-                    <div class="page-header">
-                        <h2>📚 Capaian Pembelajaran (RPS & Catatan)</h2>
-                        <p>Rincian kompetensi yang telah dipelajari beserta bukti fisik maupun digitalnya.</p>
-                    </div>
-                    <div class="cards-stack">
-                        <!-- MODUL 1 (Diperbarui dengan Rangkaian ESP32 & Tombol Unduh) -->
-                        <div class="soft-card">
-                            <h3>Modul 1: Dasar Keselamatan & Perancangan Sistem Alat Kesehatan</h3>
-                            <p>Memahami standar keamanan serta perancangan sistem berbasis mikrokontroler ESP32 dengan sensor & aktuator medis[cite: 6].</p>
-                            
-                            <!-- Tombol Interaktif Akses Data -->
-                            <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-1', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
-                                <span>📂 Bukti: Skema Rangkaian ESP32 & Laporan</span>
-                                <span class="arrow" style="font-size: 11px;">▼</span>
-                            </button>
+        <div class="content-wrapper">
+            <section class="page-view active">
+                <div class="page-header">
+                    <h2>📚 Capaian Pembelajaran (RPS & Catatan)</h2>
+                    <p>Rincian kompetensi yang telah dipelajari beserta pratinjau bukti fisik maupun digitalnya.</p>
+                </div>
 
-                            <!-- Panel Laci Rincian & Tombol Unduh -->
-                            <div id="bukti-modul-1" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
-                                <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
-                                    <strong>Rincian Komponen Sistem:</strong><br>
-                                    • Mikrokontroler ESP32<br>
-                                    • Servo Motor & Sensor Ultrasonik (HC-SR04)<br>
-                                    • Sensor DHT & Layar OLED Display<br>
-                                    Berisi dokumentasi simulasi rangkaian dan sertifikat praktikum[cite: 6].
-                                </p>
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                    <a href="assets/img/rangkaian-esp32.png" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        🖼️ Unduh Skema Rangkaian (.PNG)
-                                    </a>
-                                    <a href="assets/docs/laporan-praktikum-1.pdf" download style="padding: 6px 12px; border-radius: 6px; background: #d93025; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        📄 Unduh Laporan (.PDF)
-                                    </a>
-                                </div>
+                <div class="cards-stack">
+                    <!-- MODUL 1 -->
+                    <div class="soft-card">
+                        <h3>Modul 1: Dasar Keselamatan & Perancangan Sistem Alat Kesehatan</h3>
+                        <p>Memahami standar keamanan serta perancangan sistem berbasis mikrokontroler ESP32 dengan sensor & aktuator medis[cite: 6].</p>
+                        
+                        <!-- Tombol Interaktif Akses Data -->
+                        <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-1', this)" style="cursor: pointer; border: 1px solid var(--border-subtle); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 14px; border-radius: 20px;">
+                            <span>📂 Bukti: Pratinjau & Unduh Skema Rangkaian</span>
+                            <span class="arrow" style="font-size: 11px;">▼</span>
+                        </button>
+
+                        <!-- Panel Laci Pratinjau & Tombol Unduh -->
+                        <div id="bukti-modul-1" style="display: none; margin-top: 16px; padding: 18px; border-radius: 16px; background-color: var(--bg-hover); border: 1px solid var(--border-subtle);">
+                            <p style="font-size: 0.9rem; margin-bottom: 14px; line-height: 1.6;">
+                                <strong>Rincian Komponen Sistem:</strong><br>
+                                • Mikrokontroler ESP32 | Servo Motor & Sensor Ultrasonik (HC-SR04)<br>
+                                • Sensor DHT & Layar OLED Display
+                            </p>
+
+                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
+                            <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Skema Rangkaian:</p>
+                                <img src="assets/img/rangkaian-esp32.png" alt="Preview Skema Rangkaian ESP32" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+Pratinjau+Belum+Tersedia'">
                             </div>
-                        </div>
 
-                       <!-- MODUL 2 -->
-                        <div class="soft-card">
-                            <h3>Modul 2: Sistem Sensor & Transduser Medis</h3>
-                            <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung serta sistem kendali servo & tombol[cite: 17].</p>
-                            
-                            <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-2', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
-                                <span>📂 Bukti: Simulasi & Kodingan Rangkaian</span>
-                                <span class="arrow" style="font-size: 11px;">▼</span>
-                            </button>
-
-                            <div id="bukti-modul-2" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
-                                <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
-                                    <strong>Rincian Isi Bukti:</strong><br>
-                                    Dokumentasi skema rangkaian serta file kode program Arduino C++ (berisi kendali servo, LCD, dan tombol kalibrasi)[cite: 17].
-                                </p>
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                    <a href="assets/img/skema-tinkercad.jpg" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        🖼️ Skema Rangkaian (.JPG)
-                                    </a>
-                                    <a href="assets/docs/project-esp32.zip" download style="padding: 6px 12px; border-radius: 6px; background: #e37400; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        📦 File Kodingan (.ZIP)
-                                    </a>
-                                </div>
+                            <!-- Tombol Unduh -->
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="assets/img/rangkaian-esp32.png" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85srem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    📥 Unduh Skema (.PNG)
+                                </a>
+                                <a href="assets/docs/laporan-praktikum-1.pdf" download style="padding: 8px 16px; border-radius: 10px; background: #d93025; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    📄 Unduh Laporan (.PDF)
+                                </a>
                             </div>
                         </div>
                     </div>
-                </section>
-            </div>
-        </main>
-    </div>
+
+                    <!-- MODUL 2 -->
+                    <div class="soft-card">
+                        <h3>Modul 2: Sistem Sensor & Transduser Medis</h3>
+                        <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung serta sistem kendali servo & tombol.</p>
+                        
+                        <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-2', this)" style="cursor: pointer; border: 1px solid var(--border-subtle); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 14px; border-radius: 20px;">
+                            <span>📂 Bukti: Pratinjau & Unduh Simulasi</span>
+                            <span class="arrow" style="font-size: 11px;">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-2" style="display: none; margin-top: 16px; padding: 18px; border-radius: 16px; background-color: var(--bg-hover); border: 1px solid var(--border-subtle);">
+                            <p style="font-size: 0.9rem; margin-bottom: 14px; line-height: 1.6;">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                Dokumentasi skema rangkaian Tinkercad serta file kode program Arduino C++.
+                            </p>
+
+                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
+                            <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Skema Tinkercad:</p>
+                                <img src="assets/img/skema-tinkercad.jpg" alt="Preview Skema Tinkercad" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+Pratinjau+Belum+Tersedia'">
+                            </div>
+
+                            <!-- Tombol Unduh -->
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="assets/img/skema-tinkercad.jpg" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    📥 Unduh Skema (.JPG)
+                                </a>
+                                <a href="assets/docs/project-esp32.zip" download style="padding: 8px 16px; border-radius: 10px; background: #e37400; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    📦 Unduh Kodingan (.ZIP)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
