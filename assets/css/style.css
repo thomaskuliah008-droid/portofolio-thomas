@@ -41,15 +41,6 @@ body {
     color: var(--text-primary);
     transition: background-color 0.4s ease, color 0.4s ease;
     overflow-x: hidden;
-    
-    /* Aksen Latar Belakang: Pola Grid Tipis & Gradien Cahaya Halus */
-    background-image: 
-        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px),
-        radial-gradient(circle at 15% 15%, rgba(26, 115, 232, 0.05) 0%, transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(155, 114, 203, 0.04) 0%, transparent 45%);
-    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
-    background-attachment: fixed;
 }
 
 .app-layout {
@@ -303,8 +294,8 @@ body {
     background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
-    display: inline-block;
+    background-clip: text; /* Tambahan standar agar terbaca di semua browser */
+    display: inline-block; /* Memastikan elemen teks membaca lebar dengan pas */
     margin-bottom: 12px;
 }
 
@@ -449,10 +440,10 @@ body {
 }
 
 .profile-photo {
-    width: 400px;
-    height: 400px;
+    width: 400px;           /* Ukuran lebar foto (bisa diubah sesuai selera) */
+    height: 400px;          /* Ukuran tinggi foto */
     object-fit: cover;
-    border-radius: 50%;
+    border-radius: 50%;     /* Membuat bentuk foto menjadi lingkaran */
     border: 8px solid var(--bg-sidebar);
     box-shadow: var(--shadow-soft);
     display: block;
@@ -503,7 +494,7 @@ body {
     width: 180px;
     height: 180px;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 20px; /* Ubah ke 50% jika ingin bentuknya lingkaran penuh */
     border: 4px solid var(--bg-sidebar);
     box-shadow: var(--shadow-soft);
     transition: transform 0.3s ease;
@@ -516,7 +507,7 @@ body {
 /* Responsif untuk layar HP / Layar Kecil */
 @media (max-width: 768px) {
     .biodata-layout-grid {
-        flex-direction: column-reverse;
+        flex-direction: column-reverse; /* Di HP foto otomatis pindah ke atas teks */
         text-align: center;
     }
     .biodata-text-side ul {
@@ -528,7 +519,7 @@ body {
 .biodata-photo-side-stacked {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 15px; /* Jarak antara foto atas dan bawah */
     flex-shrink: 0;
     align-items: center;
 }
@@ -537,7 +528,7 @@ body {
     width: 140px;
     height: 140px;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 16px; /* Bentuk sudut tumpul yang elegan */
     border: 3px solid var(--bg-sidebar);
     box-shadow: var(--shadow-soft);
     transition: transform 0.3s ease;
@@ -554,7 +545,7 @@ body {
         text-align: center;
     }
     .biodata-photo-side-stacked {
-        flex-direction: row;
+        flex-direction: row; /* Di HP foto otomatis berjajar ke samping agar tidak terlalu panjang ke bawah */
         justify-content: center;
     }
     .biodata-text-side ul {
