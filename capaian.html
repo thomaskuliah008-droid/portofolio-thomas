@@ -30,7 +30,19 @@
                         <span class="icon">👤</span>
                         <span class="label">Biodata Mahasiswa</span>
                     </a>
-                    <a href="capaian.html" class="nav-item active" style="text-decoration: none;">
+                    <a href="kemampuan-general.html" class="nav-item" style="text-decoration: none;">
+                        <span class="icon">🌟</span>
+                        <span class="label">Kemampuan General</span>
+                    </a>
+                    <a href="kemampuan-akademik.html" class="nav-item" style="text-decoration: none;">
+                        <span class="icon">🎓</span>
+                        <span class="label">Kemampuan Akademik</span>
+                    </a>
+                    <a href="kemampuan-lain.html" class="nav-item" style="text-decoration: none;">
+                        <span class="icon">🛠️</span>
+                        <span class="label">Kemampuan Lain-lain</span>
+                    </a>
+                    <a href="capaian.html" class="nav-item" style="text-decoration: none;">
                         <span class="icon">📚</span>
                         <span class="label">Capaian RPS</span>
                     </a>
@@ -74,32 +86,32 @@
                         <p>Rincian kompetensi yang telah dipelajari beserta bukti fisik maupun digitalnya.</p>
                     </div>
                     <div class="cards-stack">
-                        <!-- MODUL 1 -->
+                        <!-- MODUL 1 (Diperbarui dengan Rangkaian ESP32 & Tombol Unduh) -->
                         <div class="soft-card">
-                            <h3>Modul 1: Dasar Keselamatan Alat Kesehatan</h3>
-                            <p>Memahami standar keamanan kelistrikan pada perangkat medis di lingkungan rumah sakit.</p>
+                            <h3>Modul 1: Dasar Keselamatan & Perancangan Sistem Alat Kesehatan</h3>
+                            <p>Memahami standar keamanan serta perancangan sistem berbasis mikrokontroler ESP32 dengan sensor & aktuator medis[cite: 6].</p>
                             
                             <!-- Tombol Interaktif Akses Data -->
                             <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-1', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
-                                <span>📂 Bukti: Sertifikat & Laporan Praktikum</span>
+                                <span>📂 Bukti: Skema Rangkaian ESP32 & Laporan</span>
                                 <span class="arrow" style="font-size: 11px;">▼</span>
                             </button>
 
-                            <!-- Panel Laci Rincian & Tombol Unduh Berdasarkan Ekstensi -->
+                            <!-- Panel Laci Rincian & Tombol Unduh -->
                             <div id="bukti-modul-1" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
                                 <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
-                                    <strong>Rincian Isi Bukti:</strong><br>
-                                    Berisi sertifikat pelatihan keselamatan listrik medis (K3 RS) serta dokumen laporan hasil uji kelayakan alat.
+                                    <strong>Rincian Komponen Sistem:</strong><br>
+                                    • Mikrokontroler ESP32<br>
+                                    • Servo Motor & Sensor Ultrasonik (HC-SR04)<br>
+                                    • Sensor DHT & Layar OLED Display<br>
+                                    Berisi dokumentasi simulasi rangkaian dan sertifikat praktikum[cite: 6].
                                 </p>
                                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                    <a href="assets/docs/sertifikat-k3.png" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        🖼️ Unduh Sertifikat (.PNG)
+                                    <a href="assets/img/rangkaian-esp32.png" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        🖼️ Unduh Skema Rangkaian (.PNG)
                                     </a>
                                     <a href="assets/docs/laporan-praktikum-1.pdf" download style="padding: 6px 12px; border-radius: 6px; background: #d93025; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
                                         📄 Unduh Laporan (.PDF)
-                                    </a>
-                                    <a href="assets/video/demo-pengukuran.mp4" download style="padding: 6px 12px; border-radius: 6px; background: #188038; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
-                                        🎥 Unduh Video (.MP4)
                                     </a>
                                 </div>
                             </div>
@@ -110,13 +122,11 @@
                             <h3>Modul 2: Sistem Sensor & Transduser Medis</h3>
                             <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung.</p>
                             
-                            <!-- Tombol Interaktif Akses Data -->
                             <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-2', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
                                 <span>📂 Bukti: Simulasi Rangkaian Tinkercad</span>
                                 <span class="arrow" style="font-size: 11px;">▼</span>
                             </button>
 
-                            <!-- Panel Laci Rincian & Tombol Unduh Berdasarkan Ekstensi -->
                             <div id="bukti-modul-2" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
                                 <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
                                     <strong>Rincian Isi Bukti:</strong><br>
