@@ -31,3 +31,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+//
+// Fungsi interaktif untuk membuka/menutup panel bukti & unduhan
+function toggleBukti(panelId, btnElement) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+
+    const isHidden = panel.style.display === 'none' || panel.style.display === '';
+    panel.style.display = isHidden ? 'block' : 'none';
+
+    // Mengubah ikon panah (▼ / ▲) pada tombol
+    const arrow = btnElement.querySelector('.arrow');
+    if (arrow) {
+        arrow.textContent = isHidden ? '▲' : '▼';
+    }
+}

@@ -14,8 +14,8 @@
             <div class="sidebar-header">
                 <button class="icon-btn" id="toggleSidebar" title="Ciutkan/Bentangkan Menu">☰</button>
                 <span class="brand-title">Portofolio</span>
-            </div>
-
+            </div>  
+            
             <div class="sidebar-top-action">
                 <a href="index.html" class="new-session-btn" style="text-decoration: none;">
                     <span class="icon">✦</span>
@@ -44,7 +44,7 @@
                     </a>
                 </nav>
             </div>
-
+            
             <div class="sidebar-footer">
                 <button class="nav-item" id="toggleTheme">
                     <span class="icon" id="themeIcon">🌙</span>
@@ -74,15 +74,63 @@
                         <p>Rincian kompetensi yang telah dipelajari beserta bukti fisik maupun digitalnya.</p>
                     </div>
                     <div class="cards-stack">
+                        <!-- MODUL 1 -->
                         <div class="soft-card">
                             <h3>Modul 1: Dasar Keselamatan Alat Kesehatan</h3>
                             <p>Memahami standar keamanan kelistrikan pada perangkat medis di lingkungan rumah sakit.</p>
-                            <span class="soft-badge">Bukti: Sertifikat & Laporan Praktikum</span>
+                            
+                            <!-- Tombol Interaktif Akses Data -->
+                            <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-1', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
+                                <span>📂 Bukti: Sertifikat & Laporan Praktikum</span>
+                                <span class="arrow" style="font-size: 11px;">▼</span>
+                            </button>
+
+                            <!-- Panel Laci Rincian & Tombol Unduh Berdasarkan Ekstensi -->
+                            <div id="bukti-modul-1" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
+                                <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
+                                    <strong>Rincian Isi Bukti:</strong><br>
+                                    Berisi sertifikat pelatihan keselamatan listrik medis (K3 RS) serta dokumen laporan hasil uji kelayakan alat.
+                                </p>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <a href="assets/docs/sertifikat-k3.png" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        🖼️ Unduh Sertifikat (.PNG)
+                                    </a>
+                                    <a href="assets/docs/laporan-praktikum-1.pdf" download style="padding: 6px 12px; border-radius: 6px; background: #d93025; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        📄 Unduh Laporan (.PDF)
+                                    </a>
+                                    <a href="assets/video/demo-pengukuran.mp4" download style="padding: 6px 12px; border-radius: 6px; background: #188038; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        🎥 Unduh Video (.MP4)
+                                    </a>
+                                </div>
+                            </div>
                         </div>
+
+                        <!-- MODUL 2 -->
                         <div class="soft-card">
                             <h3>Modul 2: Sistem Sensor & Transduser Medis</h3>
                             <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung.</p>
-                            <span class="soft-badge">Bukti: Simulasi Rangkaian Tinkercad</span>
+                            
+                            <!-- Tombol Interaktif Akses Data -->
+                            <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-2', this)" style="cursor: pointer; border: 1px solid var(--border-color, #d0d7de); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 12px; border-radius: 20px;">
+                                <span>📂 Bukti: Simulasi Rangkaian Tinkercad</span>
+                                <span class="arrow" style="font-size: 11px;">▼</span>
+                            </button>
+
+                            <!-- Panel Laci Rincian & Tombol Unduh Berdasarkan Ekstensi -->
+                            <div id="bukti-modul-2" style="display: none; margin-top: 14px; padding: 14px; border-radius: 10px; background: rgba(128, 128, 128, 0.08); border: 1px solid rgba(128, 128, 128, 0.15);">
+                                <p style="font-size: 14px; margin-bottom: 12px; line-height: 1.6;">
+                                    <strong>Rincian Isi Bukti:</strong><br>
+                                    Dokumentasi skema rangkaian sensor suhu LM35 & pulse sensor beserta file kode program Arduino dan gambar skema.
+                                </p>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <a href="assets/img/skema-tinkercad.jpg" download style="padding: 6px 12px; border-radius: 6px; background: #1a73e8; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        🖼️ Skema Rangkaian (.JPG)
+                                    </a>
+                                    <a href="assets/docs/project-sensor.zip" download style="padding: 6px 12px; border-radius: 6px; background: #e37400; color: #fff; text-decoration: none; font-size: 13px; font-weight: 500;">
+                                        📦 File Kodingan (.ZIP)
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
