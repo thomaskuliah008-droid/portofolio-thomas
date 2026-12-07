@@ -35,13 +35,12 @@ body.dark-dim {
     padding: 0;
 }
 
-body.dim-theme {
-    /* Menambahkan efek gradien cahaya samar di latar belakang */
-    background-color: #0f1115;
-    background-image: 
-        radial-gradient(circle at 10% 20%, rgba(26, 115, 232, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.06) 0%, transparent 40%);
-    background-attachment: fixed;
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
 }
 
 .app-layout {
