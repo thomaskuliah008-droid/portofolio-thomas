@@ -9,7 +9,6 @@
 </head>
 <body class="dim-theme">
 
-    <!-- TEMPEL KODE TOP NAVBAR DARI POIN 1 DI SINI -->
     <!-- TOP NAVBAR KANAN ATAS -->
     <header class="top-navbar">
         <a href="index.html" class="nav-brand">
@@ -60,6 +59,7 @@
         </nav>
     </header>
 
+    <!-- KONTEN UTAMA -->
     <main class="main-content">
         <header class="topbar">
             <div class="topbar-title">Biodata Umum</div>
@@ -78,13 +78,22 @@
                 
                 <div class="cards-stack">
                     <div class="soft-card">
-                        <h3>Data Diri & Domisili</h3>
-                        <ul style="line-height: 2.2; list-style-type: none;">
-                            <li><strong>Nama Panggilan:</strong> Thomas</li>
-                            <li><strong>Tanggal Lahir:</strong> 14 September 2008</li>
-                            <li><strong>Domisili:</strong> Sleman, Daerah Istimewa Yogyakarta</li>
-                            <li><strong>Kewarganegaraan:</strong> Indonesia</li>
-                        </ul>
+                        <div class="biodata-layout-grid">
+                            <div class="biodata-text-side">
+                                <h3 style="margin-bottom: 12px;">Data Diri & Domisili</h3>
+                                <ul style="line-height: 2.2; list-style-type: none;">
+                                    <li><strong>Nama Panggilan:</strong> Thomas</li>
+                                    <li><strong>Tanggal Lahir:</strong> 14 September 2008</li>
+                                    <li><strong>Domisili:</strong> Sleman, Daerah Istimewa Yogyakarta</li>
+                                    <li><strong>Kewarganegaraan:</strong> Indonesia</li>
+                                </ul>
+                            </div>
+
+                            <div class="biodata-photo-side-stacked">
+                                <img src="assets/img/foto.png" alt="Foto Personal" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Foto+1'">
+                                <img src="assets/img/organis.jpg" alt="Foto Pendukung" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Foto+2'">
+                            </div>
+                        </div>
                     </div>
 
                     <div class="soft-card">
