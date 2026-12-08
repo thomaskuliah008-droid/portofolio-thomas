@@ -22,7 +22,7 @@
         <nav class="nav-menu-right">
             <a href="index.html" class="top-nav-link">Selamat Datang</a>
 
-            <!-- MENU DROPDOWN 1: BIODATA -->
+        <!-- MENU DROPDOWN 1: BIODATA (BERTINGKAT) -->
             <div class="nav-dropdown">
                 <button type="button" class="top-nav-link">
                     <span>Biodata</span>
@@ -30,9 +30,19 @@
                 </button>
                 <div class="dropdown-panel">
                     <a href="biodata-mahasiswa.html" class="dropdown-item">🎓 Biodata Mahasiswa</a>
-                    <a href="biodata-umum.html" class="dropdown-item">👤 Biodata Umum</a>
+
+                        <!-- SUB-DROPDOWN: BIODATA UMUM -> KONTAK -->
+                        <div class="dropdown-submenu">
+                            <a href="biodata-umum.html" class="dropdown-item submenu-trigger">
+                                <span>👤 Biodata Umum</span>
+                                <span style="font-size: 10px; margin-left: auto;">▶</span>
+                            </a>
+                            <div class="submenu-panel">
+                                <a href="kontak.html" class="dropdown-item">📞 Kontak</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
             <!-- MENU DROPDOWN 2: KEMAMPUAN MAHASISWA -->
             <div class="nav-dropdown">
