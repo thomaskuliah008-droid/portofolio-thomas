@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Capaian RPS - Thomas Prasetyo Setyanto</title>
+    <title>Capaian Bahasa Pemrograman - Thomas Prasetyo Setyanto</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -57,7 +57,18 @@
                 </div>
             </div>
 
-            <a href="capaian.html" class="top-nav-link active">Capaian RPS</a>
+            <!-- MENU DROPDOWN 3: CAPAIAN -->
+            <div class="nav-dropdown">
+                <button type="button" class="top-nav-link active">
+                    <span>Bukti Capaian</span>
+                    <span style="font-size: 10px;">▼</span>
+                </button>
+                <div class="dropdown-panel">
+                    <a href="capaian-pemrograman.html" class="dropdown-item active">💻 Capaian Bahasa Pemrograman</a>
+                    <a href="capaian-umum.html" class="dropdown-item">📚 Capaian Umum</a>
+                </div>
+            </div>
+
             <a href="teknis.html" class="top-nav-link">Bukti Teknis</a>
             <a href="keperluan-akademik.html" class="top-nav-link">Keperluan Akademik</a>
             <a href="nilai.html" class="top-nav-link">Prediksi Nilai</a>
@@ -72,15 +83,15 @@
     <!-- KONTEN UTAMA -->
     <main class="main-content">
         <header class="topbar">
-            <div class="topbar-title">Capaian Pembelajaran (RPS)</div>
+            <div class="topbar-title">Capaian Bahasa Pemrograman</div>
             <div class="topbar-badge">Teknologi Elektromedis</div>
         </header>
 
         <div class="content-wrapper">
             <section class="page-view active">
                 <div class="page-header">
-                    <h2>📚 Capaian Pembelajaran (RPS & Catatan)</h2>
-                    <p>Rincian kompetensi yang telah dipelajari beserta pratinjau bukti fisik maupun digitalnya.</p>
+                    <h2>💻 Capaian Bahasa Pemrograman (RPS & Praktikum)</h2>
+                    <p>Rincian modul pemrograman mikrokontroler, aplikasi mobile, dan IoT beserta pratinjau buktinya.</p>
                 </div>
 
                 <div class="cards-stack">
@@ -89,13 +100,11 @@
                         <h3>Modul 1: Dasar Keselamatan & Perancangan Sistem Alat Kesehatan</h3>
                         <p>Memahami standar keamanan serta perancangan sistem berbasis mikrokontroler ESP32 dengan sensor & aktuator medis.</p>
                         
-                        <!-- Tombol Interaktif Akses Data -->
                         <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-1', this)" style="cursor: pointer; border: 1px solid var(--border-subtle); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 14px; border-radius: 20px;">
                             <span>📂 Bukti: Pratinjau & Unduh Skema Rangkaian</span>
                             <span class="arrow" style="font-size: 11px;">▼</span>
                         </button>
 
-                        <!-- Panel Laci Pratinjau & Tombol Unduh -->
                         <div id="bukti-modul-1" style="display: none; margin-top: 16px; padding: 18px; border-radius: 16px; background-color: var(--bg-hover); border: 1px solid var(--border-subtle);">
                             <p style="font-size: 0.9rem; margin-bottom: 14px; line-height: 1.6;">
                                 <strong>Rincian Komponen Sistem:</strong><br>
@@ -103,13 +112,11 @@
                                 • Sensor DHT & Layar OLED Display
                             </p>
 
-                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
                             <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Skema Rangkaian:</p>
                                 <img src="assets/img/rangkaian-esp32.png" alt="Preview Skema Rangkaian ESP32" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+Pratinjau+Belum+Tersedia'">
                             </div>
 
-                            <!-- Tombol Unduh -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="assets/img/rangkaian-esp32.png" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     📥 Unduh Skema (.PNG)
@@ -137,13 +144,11 @@
                                 Dokumentasi skema rangkaian Tinkercad serta file kode program Arduino C++.
                             </p>
 
-                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
                             <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Skema Tinkercad:</p>
                                 <img src="assets/img/skema-tinkercad.jpg" alt="Preview Skema Tinkercad" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+Pratinjau+Belum+Tersedia'">
                             </div>
 
-                            <!-- Tombol Unduh -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="assets/img/skema-tinkercad.jpg" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     📥 Unduh Skema (.JPG)
@@ -172,20 +177,18 @@
                                 • Logika pemrograman blok untuk inisialisasi variabel target, kontrol <code>power</code>, <code>start</code>, <code>stop</code>, dan pembaruan data berkala menggunakan <code>Clock1</code>–<code>Clock3</code>.
                             </p>
 
-                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
                             <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; text-align: center; background: var(--bg-card); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Desain Antarmuka (MIT App Inventor):</p>
-                                    <img src="assets/img/mit-tensi.png" alt="Preview Desain Aplikasi Tensimeter MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-tensi.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/mit-tensi.png" alt="Preview Desain Aplikasi Tensimeter MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-tensi.png+Belum+Tersedia'">
                                 </div>
 
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Logika Blok (Blocks):</p>
-                                    <img src="assets/img/blocks.png" alt="Preview Logika Blok MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocks.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/blocks.png" alt="Preview Logika Blok MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocks.png+Belum+Tersedia'">
                                 </div>
                             </div>
 
-                            <!-- Tombol Unduh -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="assets/img/mit-tensi.png" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     📥 Unduh Desain UI (.PNG)
@@ -214,26 +217,24 @@
                                 • Logika blok MIT App Inventor menggunakan ekstensi <code>UrsAI2MQTT1</code> (topik <code>proyekuts</code>) untuk pembacaan <code>LightSensor1</code>, <code>OrientationSensor1</code>, dan <code>GyroscopeSensor1/2</code> secara berkala via <code>Clock1</code>.
                             </p>
 
-                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
                             <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; text-align: center; background: var(--bg-card); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Desain Antarmuka (Pengirim Multi Parameter):</p>
-                                    <img src="assets/img/mit-para.png" alt="Preview Desain Aplikasi Pengirim Multi Parameter" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-para.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/mit-para.png" alt="Preview Desain Aplikasi Pengirim Multi Parameter" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-para.png+Belum+Tersedia'">
                                 </div>
 
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Logika Blok MQTT & Sensor (Blocks):</p>
-                                    <img src="assets/img/blocksuts.png" alt="Preview Logika Blok MQTT MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocksuts.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/blocksuts.png" alt="Preview Logika Blok MQTT MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocksuts.png+Belum+Tersedia'">
                                 </div>
                             </div>
 
-                            <!-- Tombol Unduh -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="assets/img/mit-para.png" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     📥 Unduh Desain UI (.PNG)
                                 </a>
                                 <a href="assets/img/blocksuts.png" download style="padding: 8px 16px; border-radius: 10px; background: #1e8e3e; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
-                                    🧩 Unduh Diagram Blok (PNG)
+                                    🧩 Unduh Diagram Blok (.PNG)
                                 </a>
                             </div>
                         </div>
@@ -256,20 +257,18 @@
                                 • Logika blok <code>UrsAI2MQTT1</code> (subscribe topik <code>proyekuts</code>, <code>PublishedReceived</code> untuk perintah <code>MASTERON</code>/<code>MASTEROFF</code> dan ambang nilai), ambang batas <code>LightSensor1</code> (&lt; 20 atau &gt; 200) untuk <code>Sound1</code>, serta pembacaan orientasi dan giroskop.
                             </p>
 
-                            <!-- PRATINJAU GAMBAR DI ATAS TOMBOL UNDUH -->
                             <div style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 14px; text-align: center; background: var(--bg-card); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Desain Antarmuka (Penerima Multi Parameter - UTS3):</p>
-                                    <img src="assets/img/mit-terima.png" alt="Preview Desain Aplikasi Penerima Multi Parameter UTS3" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-terima.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/mit-terima.png" alt="Preview Desain Aplikasi Penerima Multi Parameter UTS3" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+mit-terima.png+Belum+Tersedia'">
                                 </div>
 
                                 <div>
                                     <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Logika Blok MQTT & Alarm (Blocks):</p>
-                                    <img src="assets/img/blocksterima.png" alt="Preview Logika Blok Penerima MQTT MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocksterima.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/blocksterima.png" alt="Preview Logika Blok Penerima MQTT MIT App Inventor" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+blocksterima.png+Belum+Tersedia'">
                                 </div>
                             </div>
 
-                            <!-- Tombol Unduh -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="assets/img/mit-terima.png" download style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     📥 Unduh Desain UI (.PNG)
@@ -298,7 +297,6 @@
                                 • Klik tombol di bawah untuk membuka dan memutar video langsung di Instagram.
                             </p>
 
-                            <!-- KOTAK PRATINJAU TAUTAN VIDEO DI ATAS TOMBOL AKSI -->
                             <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);">
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px; font-weight: 500;">Pratinjau Media Video (Instagram Reel):</p>
                                 <div style="padding: 16px; border-radius: 10px; background: var(--bg-hover); border: 1px dashed var(--border-subtle);">
@@ -310,7 +308,6 @@
                                 </div>
                             </div>
 
-                            <!-- Tombol Buka Tautan -->
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                                 <a href="https://www.instagram.com/reel/Dc3gyQFT1CR/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
                                     ▶️ Buka Video di Instagram
@@ -326,6 +323,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-```[cite: 6, 7, 8]
-
-Pastikan kedua gambar (`mit-tensi.jpg` dan `blocks.jpg`) sudah disimpan di folder **`assets/img/`** sebelum di-*push* ke GitHub Pages[cite: 7, 8].
