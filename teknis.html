@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bukti Teknis - Thomas Prasetyo Setyanto</title>
+    <title>Kontak - Thomas Prasetyo Setyanto</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="dim-theme">
 
-  <!-- TOP NAVBAR KANAN ATAS -->
+    <!-- TOP NAVBAR KANAN ATAS -->
     <header class="top-navbar">
         <a href="index.html" class="nav-brand">
             <div class="avatar">T</div>
@@ -22,7 +22,7 @@
         <nav class="nav-menu-right">
             <a href="index.html" class="top-nav-link">Selamat Datang</a>
 
-        <!-- MENU DROPDOWN 1: BIODATA (BERTINGKAT) -->
+            <!-- MENU DROPDOWN 1: BIODATA -->
             <div class="nav-dropdown">
                 <button type="button" class="top-nav-link">
                     <span>Biodata</span>
@@ -30,19 +30,9 @@
                 </button>
                 <div class="dropdown-panel">
                     <a href="biodata-mahasiswa.html" class="dropdown-item">🎓 Biodata Mahasiswa</a>
-
-                        <!-- SUB-DROPDOWN: BIODATA UMUM -> KONTAK -->
-                        <div class="dropdown-submenu">
-                            <a href="biodata-umum.html" class="dropdown-item submenu-trigger">
-                                <span>👤 Biodata Umum</span>
-                                <span style="font-size: 10px; margin-left: auto;">▶</span>
-                            </a>
-                            <div class="submenu-panel">
-                                <a href="kontak.html" class="dropdown-item">📞 Kontak</a>
-                            </div>
-                        </div>
-                    </div>
+                    <a href="biodata-umum.html" class="dropdown-item">👤 Biodata Umum</a>
                 </div>
+            </div>
 
             <!-- MENU DROPDOWN 2: KEMAMPUAN MAHASISWA -->
             <div class="nav-dropdown">
@@ -69,6 +59,7 @@
                 </div>
             </div>
 
+
             <a href="teknis.html" class="top-nav-link">Riwayat Pendidikan</a>
             <a href="keperluan-akademik.html" class="top-nav-link">Keperluan Akademik</a>
             <a href="nilai.html" class="top-nav-link">Prediksi Nilai</a>
@@ -80,41 +71,56 @@
         </nav>
     </header>
 
-        <main class="main-content">
-            <header class="topbar">
-                <div class="topbar-title">Riwayat Pendidikan</div>
-                <div class="topbar-badge">Teknologi Elektromedis</div>
-            </header>
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-title">Kontak</div>
+            <div class="topbar-badge">Informasi Komunikasi</div>
+        </header>
 
-            <div class="content-wrapper">
-                <section class="page-view active">
-                    <div class="page-header">
-                        <h2>🎓 Riwayat Pendidikan</h2>
-                        <p>Riwayat pendidikan dari TK hingga SMA</p>
+        <div class="content-wrapper">
+            <section class="page-view active">
+                <div class="page-header biodata-header-flex">
+                    <img src="assets/img/foto.png" alt="Foto Thomas" class="header-profile-photo" onerror="this.src='https://via.placeholder.com/55?text=Foto'">
+                    <div>
+                        <h2>📞 Kontak & Tautan</h2>
+                        <p>Kanal komunikasi resmi untuk keperluan akademik, kolaborasi proyek, maupun pertanyaan umum.</p>
                     </div>
-                     <div class="cards-stack">
+                </div>
+                
+                <div class="cards-stack">
+                    <!-- KARTU KONTAK UTAMA -->
                     <div class="soft-card">
-                        <div class="biodata-layout-grid">
-                            <div class="biodata-text-side">
-                                <h3 style="margin-bottom: 12px;">Riwayat Pendidikan</h3>
-                                <ul style="line-height: 2.2; list-style-type: none;">
-                                    <li><strong>RIwayat TK:</strong> Pius Bakti Utama Kutoarjo</li>
-                                    <li><strong>RIwayat SD:</strong> Pius Bakti Utama Kutoarjo</li>
-                                    <li><strong>RIwayat SMP:</strong> Pius Bakti Utama Kutoarjo</li>
-                                    <li><strong>RIwayat SMA:</strong> Pius Bakti Utama Bayan</li>
-                                </ul>
-                            </div>
+                        <h3 style="margin-bottom: 12px;">Kontak Langsung</h3>
+                        <ul style="line-height: 2.2; list-style-type: none; margin-bottom: 18px;">
+                            <li><strong>Email Pribadi:</strong> <a href="mailto:thomaskuliah008@gmail.com">thomaskuliah008@gmail.com</a></li>
+                            <li><strong>Telepon:</strong> <a href="tel:+6281228953348">+62 812-2895-3348</a></li>
+                            <li><strong>WhatsApp:</strong> <a href="https://wa.me/6281228953348" target="_blank" rel="noopener noreferrer">+62 812-2895-3348</a></li>
+                        </ul>
 
-                            <div class="biodata-photo-side-stacked">
-                                <img src="assets/img/foto-sma.jpg" alt="Foto Personal" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Foto+1'">
-                                <img src="assets/img/logo-sma.png" alt="Foto Pendukung" class="biodata-stacked-photo" onerror="this.src='https://via.placeholder.com/140?text=Foto+2'">
-                            </div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <a href="mailto:thomaskuliah008@gmail.com" style="padding: 8px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500;">
+                                ✉️ Kirim Email
+                            </a>
+                            <a href="https://wa.me/6281228953348" target="_blank" rel="noopener noreferrer" style="padding: 8px 16px; border-radius: 10px; background: var(--bg-hover); border: 1px solid var(--border-subtle); color: inherit; text-decoration: none; font-size: 0.85rem; font-weight: 500;">
+                                💬 Hubungi via WhatsApp
+                            </a>
                         </div>
                     </div>
-                </section>
-            </div>
-        </main>
-    </div>
+
+                    <!-- KARTU MEDIA SOSIAL & REPOSITORI -->
+                    <div class="soft-card">
+                        <h3 style="margin-bottom: 12px;">Platform & Repositori</h3>
+                        <ul style="line-height: 2.2; list-style-type: none;">
+                            <li><strong>GitHub:</strong> <a href="https://github.com/thomaskuliah008-droid" target="_blank" rel="noopener noreferrer">github.com/thomaskuliah008-droid</a></li>
+                            <li><strong>Instagram:</strong> <a href="https://instagram.com/thomas_mome" target="_blank" rel="noopener noreferrer">@thomas_mome</a></li>
+                            <li><strong>Lokasi:</strong> Sleman, Daerah Istimewa Yogyakarta</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <script src="script.js"></script>
 </body>
