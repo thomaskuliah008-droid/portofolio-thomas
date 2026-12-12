@@ -469,3 +469,35 @@ body {
     .biodata-photo-side-stacked { flex-direction: row; justify-content: center; }
     .gradient-text { font-size: 2.2rem; }
 }
+
+/* Aksen warna & gradasi senada .gradient-text untuk kartu capaian */
+.soft-card.modul-card-accent {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, #4285f4, #9b72cb, #d96570) border-box;
+    box-shadow: 0 10px 28px rgba(66, 133, 244, 0.08);
+}
+
+.soft-card.modul-card-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.06), rgba(155, 114, 203, 0.06), rgba(217, 101, 112, 0.06));
+    pointer-events: none;
+}
+
+.soft-card.modul-card-accent > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Opsional: jika ingin judul modulnya juga memakai gradasi teks */
+.soft-card.modul-card-accent h3 {
+    background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
