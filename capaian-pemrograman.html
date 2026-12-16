@@ -267,7 +267,59 @@
 
                     <!-- MODUL 6 -->
                     <div class="soft-card modul-card-accent">
-                        <h3>Modul 6: Dokumentasi Video & Publikasi Proyek</h3>
+                        <h3>Modul 6: Uji COba Antarmuka Pengirim & Penerima Multi-Sensor dan Grafik Random</h3>
+                        <p>Perancangan aplikasi terintegrasi <code>latihan_satu</code> pada MIT App Inventor untuk pengiriman perintah/data sensor, visualisasi grafik pada <code>Canvas</code>, serta kontrol status dan alarm melalui MQTT.</p>
+                        
+                        <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-7', this)" style="cursor: pointer; border: 1px solid var(--border-subtle); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 14px; border-radius: 20px;">
+                            <span>📂 Bukti: Pratinjau (4 Gambar) & Unduh Paket (.ZIP)</span>
+                            <span class="arrow" style="font-size: 11px;">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-7" style="display: none; margin-top: 16px; padding: 18px; border-radius: 16px; background-color: var(--bg-hover); border: 1px solid var(--border-subtle);">
+                            <p style="font-size: 0.9rem; margin-bottom: 14px; line-height: 1.6;">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Desain antarmuka <code>latihan_satu</code> mencakup bagian <em>Pengirim</em> (status, kirim pesan, sakelar sensor, <code>SHUTDOWN ALL</code> / <code>TURN ON ALL</code>) dan <em>Penerima</em> (pesan masuk, grafik <code>Canvas</code>, serta kontrol sensor LUX, Azimuth, Gyro, dan Light).<br>
+                                • Logika blok <code>UrsAI2MQTT1</code> (topik <code>pengirimhandal</code>), pembacaan <code>LightSensor1</code>, <code>OrientationSensor1</code>, dan <code>GyroscopeSensor1</code>, penggambaran grafik pada <code>Canvas4</code> via <code>Clock2</code>, serta pemicu suara alarm.
+                            </p>
+
+                            <!-- PRATINJAU 4 GAMBAR (GRID 2 KOLOM) DI ATAS TOMBOL UNDUH -->
+                            <div style="margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; text-align: center; background: var(--bg-card); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">1. Desain UI Pengirim & Kontrol</p>
+                                    <img src="assets/img/latihan-satu-1.png" alt="Preview Desain UI Pengirim latihan_satu" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=latihan-satu-1.jpg+Belum+Tersedia'">
+                                </div>
+
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">2. Desain UI Penerima & Grafik</p>
+                                    <img src="assets/img/latihan-satu-2.png" alt="Preview Desain UI Penerima dan Grafik latihan_satu" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=latihan-satu-2.jpg+Belum+Tersedia'">
+                                </div>
+
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">3. Desain UI Sakelar Sensor & Parameter</p>
+                                    <img src="assets/img/latihan-satu-3.png" alt="Preview Desain UI Sakelar Sensor latihan_satu" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=latihan-satu-3.jpg+Belum+Tersedia'">
+                                </div>
+
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">4. Diagram Blok MQTT, Grafik & Alarm</p>
+                                    <img src="assets/img/blocks_2.png" alt="Preview Diagram Blok blocks_2" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=blocks_2.jpg+Belum+Tersedia'">
+                                </div>
+                            </div>
+
+                            <!-- Tombol Unduh -->
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <a href="assets/docs/modul-7-dokumentasi.zip" download style="padding: 8px 16px; border-radius: 10px; background: #e37400; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    📦 Unduh Paket 4 Gambar (.ZIP)
+                                </a>
+                                <a href="assets/img/blocks_2.jpg" download style="padding: 8px 16px; border-radius: 10px; background: #1e8e3e; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;">
+                                    🧩 Unduh Blok Utama (.JPG)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODUL 7 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Modul 7: Dokumentasi Video & Publikasi Proyek</h3>
                         <p>Dokumentasi singkat visual maupun demonstrasi praktik dalam format video pendek (Instagram Reel) sebagai bagian dari arsip dan publikasi kegiatan.</p>
                         
                         <button type="button" class="soft-badge" onclick="toggleBukti('bukti-modul-6', this)" style="cursor: pointer; border: 1px solid var(--border-subtle); display: inline-flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500; transition: 0.2s; background: transparent; color: inherit; padding: 6px 14px; border-radius: 20px;">
