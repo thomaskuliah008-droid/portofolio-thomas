@@ -94,12 +94,19 @@
                             <p style="font-size: 0.9rem; margin-bottom: 14px; line-height: 1.6;">
                                 <strong>Rincian Komponen Sistem:</strong><br>
                                 • Mikrokontroler ESP32 | Servo Motor & Sensor Ultrasonik (HC-SR04)<br>
-                                • Sensor DHT & Layar OLED Display
+                                • Sensor DHT 11 & Layar OLED Display
                             </p>
 
-                            <div style="margin-bottom: 16px; text-align: center; background: var(--bg-card); padding: 12px; border-radius: 12px; border: 1px solid var(--border-subtle);">
-                                <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">Pratinjau Skema Rangkaian:</p>
-                                <img src="assets/img/rangkaian-esp32.png" alt="Preview Skema Rangkaian ESP32" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=Gambar+Pratinjau+Belum+Tersedia'">
+                            <div style="margin-bottom: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; text-align: center; background: var(--bg-card); padding: 14px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">1. Rangkaian ESP32, sensor, UI, dan LED</p>
+                                    <img src="assets/img/rangkaian-esp32.png" alt="Preview Desain UI Pengirim latihan_satu" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=latihan-satu-1.jpg+Belum+Tersedia'">
+                                </div>
+
+                                <div>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 8px; font-weight: 500;">2. MQTT Penerima </p>
+                                    <img src="assets/img/mqtt-esp.png" alt="Preview Desain UI Penerima dan Grafik latihan_satu" style="width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow-soft);" onerror="this.src='https://via.placeholder.com/600x350?text=latihan-satu-2.jpg+Belum+Tersedia'">
+                                </div>
                             </div>
 
                             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
