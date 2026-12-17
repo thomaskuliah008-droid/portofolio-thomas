@@ -178,7 +178,7 @@ function toggleBukti(id, btn) {
     }
 }
 
-// 5. Lightbox Zoom Layar Penuh untuk Semua Gambar (.bukti-img)
+// 5. Lightbox Zoom Layar Penuh + Wheel Zoom & Drag Pan
 document.addEventListener("DOMContentLoaded", () => {
     const lightbox = document.createElement("div");
     lightbox.className = "img-lightbox";
@@ -186,8 +186,9 @@ document.addEventListener("DOMContentLoaded", () => {
     lightbox.setAttribute("aria-modal", "true");
     lightbox.innerHTML = `
         <button type="button" class="img-lightbox-close" aria-label="Tutup">&times;</button>
-        <img src="" alt="" class="img-lightbox-content">
+        <img src="" alt="" class="img-lightbox-content" draggable="false">
         <div class="img-lightbox-caption"></div>
+        <div class="img-lightbox-hint">Scroll mouse untuk zoom • Drag untuk geser • Double-click untuk reset • Esc untuk tutup</div>
     `;
     document.body.appendChild(lightbox);
 
@@ -195,7 +196,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightboxCaption = lightbox.querySelector(".img-lightbox-caption");
     const closeBtn = lightbox.querySelector(".img-lightbox-close");
 
+    let scale = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 4;
+
+    function applyTransform() {
+        if (scale <= 1) {
+            translateX = 0;
+            translateY = 0;
+        }
+        lightboxImg.classList.toggle("is-zoomed", scale > 1);
+        lightboxImg.style.transform = `translate3d(${translateX}px, ${translateY}px, 0) scale(${scale})`;
+    }
+
+    function resetTransform() {
+        scale = 1;
+        translateX = 0;
+        translateY = 0;
+        isDragging = false;
+        lightboxImg.classList.remove("is-zoomed", "is-panning");
+        lightboxImg.style.transform = "";
+    }
+
     function openLightbox(img) {
+        resetTransform();
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt || "";
         lightboxCaption.textContent = img.alt || "";
@@ -206,15 +236,70 @@ document.addEventListener("DOMContentLoaded", () => {
     function closeLightbox() {
         lightbox.classList.remove("is-open");
         document.body.style.overflow = "";
+        setTimeout(resetTransform, 320);
     }
 
-    // Pasang klik kiri pada semua gambar .bukti-img
+    // Klik kiri pada gambar .bukti-img
     document.querySelectorAll(".bukti-img").forEach(img => {
         img.addEventListener("click", (e) => {
             e.stopPropagation();
             if (img.style.display === "none") return;
             openLightbox(img);
         });
+    });
+
+    // Zoom in / out menggunakan wheel mouse
+    lightbox.addEventListener("wheel", (e) => {
+        if (!lightbox.classList.contains("is-open")) return;
+        e.preventDefault();
+
+        const step = e.deltaY < 0 ? 0.25 : -0.25;
+        const nextScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, Number((scale + step).toFixed(2))));
+
+        if (nextScale === scale) return;
+        scale = nextScale;
+        applyTransform();
+    }, { passive: false });
+
+    // Drag untuk menggeser gambar saat di-zoom
+    lightboxImg.addEventListener("mousedown", (e) => {
+        if (e.button !== 0 || scale <= 1) return;
+        e.preventDefault();
+        isDragging = true;
+        startX = e.clientX - translateX;
+        startY = e.clientY - translateY;
+        lightboxImg.classList.add("is-panning");
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        translateX = e.clientX - startX;
+        translateY = e.clientY - startY;
+        applyTransform();
+    });
+
+    window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        lightboxImg.classList.remove("is-panning");
+    });
+
+    // Double click pada gambar untuk toggle 2x / reset 1x
+    lightboxImg.addEventListener("dblclick", (e) => {
+        e.stopPropagation();
+        if (scale > 1) {
+            scale = 1;
+            translateX = 0;
+            translateY = 0;
+        } else {
+            scale = 2;
+        }
+        applyTransform();
+    });
+
+    // Cegah klik pada gambar menutup lightbox secara tidak sengaja
+    lightboxImg.addEventListener("click", (e) => {
+        e.stopPropagation();
     });
 
     // Tutup saat klik latar belakang gelap atau tombol silang
