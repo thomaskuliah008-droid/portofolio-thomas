@@ -1,0 +1,640 @@
+#include <Arduino.h>
+#include <WiFi.h>
+#include <HTTPClient.h>
+#include <WiFiClientSecure.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SH110X.h> // Library khusus OLED 1.3 inch (SH1106)
+#include <WiFiManager.h>
+#include <Preferences.h>     // Penyimpanan memori permanen (NVS)
+
+// ==========================================
+// KONFIGURASI PLATFORM ONLINE (SONGO.ID)
+// ==========================================
+const char* DEVICE_CODE    = "ESP32-008";
+const char* DEVICE_TOKEN   = "89502555d1418f8b9aab17e888b89ff32fed0a96a8fcffc1d35d6db6e29460c1";
+const char* SERVER_URL     = "https://songo.id/iot/api_sensor.php";
+
+// WAJIB DISESUAIKAN DENGAN NAMA SENSOR DI DASHBOARD SONGO.ID KAMU!
+const char* SENSOR_LABEL_1 = "HC-SR04"; 
+const char* SENSOR_LABEL_2 = "HC-SR04";
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+#define OLED_SDA 26
+#define OLED_SCL 25
+
+// Inisialisasi objek display SH1106
+Adafruit_SH1106G display = Adafruit_SH1106G(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1);
+
+// PIN SENSOR ULTRASONIK & BUZZER
+#define TRIG1_PIN   5   
+#define ECHO1_PIN   18  
+#define TRIG2_PIN   23  
+#define ECHO2_PIN   19  
+#define BUZZER_PIN  4   
+
+// PEMBAGIAN PIN TOMBOL (Sesuai Layout PCB)
+#define BTN_RESET_WIFI   34 // Button 1 (Pin 34): Reset Wi-Fi & Konfigurasi (Tahan 3 Detik)
+#define BTN_SEARCH_WIFI  32 // Button 2 (Pin 32): Pemicu Portal Konfigurasi Wi-Fi & Server
+#define BTN_PAGE_SWITCH  35 // Button 3 (Pin 35): Ganti Halaman Tampilan OLED (1 -> 2 -> 3)
+
+#define SOUND_VELOCITY 0.034
+
+// Variabel Konfigurasi Dinamis
+Preferences preferences;
+char savedDeviceToken[80] = "89502555d1418f8b9aab17e888b89ff32fed0a96a8fcffc1d35d6db6e29460c1";
+char savedLocalIP[40]     = ""; 
+bool shouldSaveConfig     = false;
+
+String localServerUrl = "";
+
+float tinggiTempatSampah = 40.0; // Nilai default awal yang aman
+WiFiManager wm; 
+
+// Variabel global untuk data sensor & status UI
+float jarakSonar1 = 0.0;
+float jarakSonar2 = 0.0;
+float kapasitasPersen = 0.0;
+String statusSistem = "Normal";
+bool sensor1Error = false;
+bool sensor2Error = false; 
+String statusHTTP = "Menunggu...";
+
+// Timer khusus alarm error sensor (bunyi tiap 4 detik)
+unsigned long lastAlarmMillis = 0;
+const unsigned long intervalAlarm = 4000;
+
+// Variabel pengatur halaman layar & timer non-blocking
+int halamanTampilan = 1;
+int waveRadius = 0; 
+unsigned long lastUpdateMillis = 0;
+const unsigned long intervalUpdate = 5000; // Interval pengiriman data 5 detik
+
+// Timer khusus animasi Laman 3
+unsigned long lastAnimMillis = 0;
+const unsigned long intervalAnim = 80; 
+
+void saveConfigCallback() {
+  shouldSaveConfig = true;
+}
+
+void bangunUrlServer() {
+  String ipStr = String(savedLocalIP);
+  ipStr.trim();
+  if (ipStr.length() > 5) {
+    if (!ipStr.startsWith("http://") && !ipStr.startsWith("https://")) {
+      localServerUrl = "http://" + ipStr + "/iot_sampah/api.php";
+    } else {
+      localServerUrl = ipStr + "/iot_sampah/api.php";
+    }
+  } else {
+    localServerUrl = "";
+  }
+
+  Serial.println("=== TARGET ENDPOINT AKTIF ===");
+  Serial.println("1. Utama (Online) : " + String(SERVER_URL));
+  Serial.println("2. Device Code    : " + String(DEVICE_CODE));
+  Serial.println("3. Lokal Backup   : " + (localServerUrl == "" ? "(Tidak diatur)" : localServerUrl));
+  Serial.println("=============================");
+}
+
+float bacaJarak(int trigPin, int echoPin) {
+  for (int attempt = 0; attempt < 3; attempt++) {
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+    
+    long duration = pulseIn(echoPin, HIGH, 30000); 
+    if (duration > 0) {
+      float jarak = duration * SOUND_VELOCITY / 2.0;
+      if (jarak >= 2.0 && jarak < 400) {
+        return jarak;
+      }
+    }
+    delay(20);
+  }
+  return -1.0;
+}
+
+void bunyiBuzzer(int durasi) {
+  digitalWrite(BUZZER_PIN, HIGH);
+  delay(durasi);
+  digitalWrite(BUZZER_PIN, LOW);
+}
+
+void perbaruiTampilanOLED() {
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SH110X_WHITE);
+
+  if (halamanTampilan == 1) {
+    if (sensor1Error) {
+      display.setCursor(0, 0);
+      display.print("WiFi: ");
+      display.print((WiFi.status() == WL_CONNECTED) ? "OK" : "DC");
+      display.setCursor(98, 0);
+      display.print("[1/3]");
+
+      display.setCursor(0, 24);
+      display.print("Sensor 1 Error!");
+      display.setCursor(0, 40);
+      display.print("Cek kabel Sonar 1");
+    } else {
+      display.setCursor(0, 0);
+      display.print("KAP:");
+      display.print(kapasitasPersen, 0);
+      display.print("%");
+
+      display.setCursor(52, 0);
+      display.print("W:");
+      display.print((WiFi.status() == WL_CONNECTED) ? "OK" : "DC");
+
+      display.setCursor(98, 0);
+      display.print("[1/3]");
+
+      display.drawLine(0, 10, 128, 10, SH110X_WHITE);
+
+      display.setCursor(0, 16);
+      display.print("Sonar 1: ");
+      display.print(jarakSonar1, 1);
+      display.print(" cm");
+
+      display.setCursor(0, 31);
+      display.print("Sonar 2: ");
+      if (jarakSonar2 < 0) display.print("Error");
+      else {
+        display.print(jarakSonar2, 1);
+        display.print(" cm");
+      }
+
+      display.setCursor(0, 48);
+      display.print("Status : ");
+      display.print(statusSistem);
+    }
+  } 
+  else if (halamanTampilan == 2) {
+    display.setCursor(0, 0);
+    display.print("INFO PLATFORM");
+    display.setCursor(98, 0);
+    display.print("[2/3]");
+
+    display.drawLine(0, 10, 128, 10, SH110X_WHITE);
+
+    if (WiFi.status() == WL_CONNECTED) {
+      display.setCursor(0, 15);
+      display.print("SSID: ");
+      String ssidName = WiFi.SSID();
+      if (ssidName.length() > 14) ssidName = ssidName.substring(0, 14) + "..";
+      display.print(ssidName);
+
+      display.setCursor(0, 28);
+      display.print("Dev : ");
+      display.print(DEVICE_CODE);
+
+      display.setCursor(0, 41);
+      display.print("Host: songo.id");
+
+      display.setCursor(0, 54);
+      display.print("API : ");
+      display.print(statusHTTP);
+    } else {
+      display.setCursor(0, 20);
+      display.print("Status: OFFLINE / DC");
+      display.setCursor(0, 35);
+      display.print("WiFi tidak terhubung.");
+      display.setCursor(0, 50);
+      display.print("Tahan Btn1 u/ Reset");
+    }
+  }
+  else if (halamanTampilan == 3) {
+    display.setCursor(0, 0);
+    display.print("SONAR RADAR");
+    display.setCursor(98, 0);
+    display.print("[3/3]");
+
+    display.drawLine(0, 10, 128, 10, SH110X_WHITE);
+
+    int centerX = 64;
+    int centerY = 34;
+
+    display.fillCircle(centerX, centerY, 3, SH110X_WHITE);
+    display.drawCircle(centerX, centerY, waveRadius, SH110X_WHITE);
+    if (waveRadius > 9) {
+      display.drawCircle(centerX, centerY, waveRadius - 9, SH110X_WHITE);
+    }
+
+    waveRadius += 2;
+    if (waveRadius > 18) {
+      waveRadius = 0; 
+    }
+
+    display.setCursor(16, 55);
+    if (sensor1Error) {
+      display.print("Sensor Error!");
+    } else {
+      display.print("Scanning: ");
+      display.print(kapasitasPersen, 0);
+      display.print("%");
+    }
+  }
+
+  display.display();
+}
+
+void cekTombolHalaman() {
+  if (digitalRead(BTN_PAGE_SWITCH) == LOW) {
+    delay(40); 
+    if (digitalRead(BTN_PAGE_SWITCH) == LOW) {
+      halamanTampilan++;
+      if (halamanTampilan > 3) {
+        halamanTampilan = 1;
+      }
+      if (halamanTampilan == 3) {
+        waveRadius = 0;
+      }
+
+      bunyiBuzzer(50); 
+      perbaruiTampilanOLED(); 
+
+      while (digitalRead(BTN_PAGE_SWITCH) == LOW) {
+        delay(10);
+      }
+    }
+  }
+}
+
+void cekTombolReset() {
+  if (digitalRead(BTN_RESET_WIFI) == LOW) {
+    delay(50); 
+    if (digitalRead(BTN_RESET_WIFI) == LOW) {
+      unsigned long startTime = millis();
+      bool triggerReset = false;
+      
+      display.clearDisplay();
+      display.setTextSize(1);
+      display.setTextColor(SH110X_WHITE);
+      display.setCursor(0, 10);
+      display.print("Tombol Reset Ditekan");
+      display.setCursor(0, 30);
+      display.print("Tahan 3 Detik...");
+      display.display();
+
+      while (digitalRead(BTN_RESET_WIFI) == LOW) {
+        if (millis() - startTime >= 3000) { 
+          triggerReset = true;
+          break;
+        }
+        delay(10);
+      }
+
+      if (triggerReset) {
+        display.clearDisplay();
+        display.setCursor(0, 20);
+        display.print("Mereset Wi-Fi &Cfg...");
+        display.display();
+        
+        for (int i = 0; i < 3; i++) {
+          bunyiBuzzer(100);
+          delay(100);
+        }
+
+        wm.resetSettings(); 
+        preferences.begin("iot-sampah", false);
+        preferences.clear();
+        preferences.end();
+
+        delay(1000);
+        ESP.restart();      
+      } else {
+        display.clearDisplay();
+        display.setCursor(0, 20);
+        display.print("Reset Dibatalkan");
+        display.display();
+        bunyiBuzzer(200);
+        delay(1000);
+        perbaruiTampilanOLED(); 
+      }
+    }
+  }
+}
+
+// --- FUNGSI PENGIRIMAN DATA KE SONGO.ID ---
+void kirimDataKeServer(String jsonPayload) {
+  WiFiClientSecure secureClient;
+  secureClient.setInsecure(); // Bypass verifikasi sertifikat SSL
+
+  HTTPClient httpOnline;
+  if (httpOnline.begin(secureClient, SERVER_URL)) {
+    httpOnline.setTimeout(8000);
+    
+    httpOnline.addHeader("Content-Type", "application/json");
+    httpOnline.addHeader("X-Device-Code", String(DEVICE_CODE));
+    httpOnline.addHeader("X-Device-Token", String(savedDeviceToken));
+
+    Serial.println("[PAYLOAD DIKIRIM] " + jsonPayload);
+
+    int codeOnline = httpOnline.POST(jsonPayload);
+    if (codeOnline > 0) {
+      statusHTTP = "ONLINE (" + String(codeOnline) + ")";
+      String response = httpOnline.getString();
+      Serial.println("[SONGO.ID] HTTP Code: " + String(codeOnline));
+      Serial.println("[SONGO.ID] Respon: " + response);
+    } else {
+      statusHTTP = "Err (" + String(codeOnline) + ")";
+      Serial.println("[SONGO.ID] Gagal kirim data, error code: " + String(codeOnline));
+    }
+    httpOnline.end();
+  } else {
+    statusHTTP = "Init Fail";
+    Serial.println("[SONGO.ID] Gagal inisialisasi koneksi HTTPS!");
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  delay(1000);
+  Serial.println("\n[BOOT] Memulai sistem ESP32...");
+
+  pinMode(TRIG1_PIN, OUTPUT);
+  pinMode(TRIG2_PIN, OUTPUT);
+  pinMode(ECHO1_PIN, INPUT);
+  pinMode(ECHO2_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  digitalWrite(BUZZER_PIN, LOW);
+
+  pinMode(BTN_RESET_WIFI, INPUT);         
+  pinMode(BTN_SEARCH_WIFI, INPUT_PULLUP); // Tombol 2 konfigurasi WiFi
+  pinMode(BTN_PAGE_SWITCH, INPUT);        
+
+  bunyiBuzzer(150);
+  delay(100);
+  bunyiBuzzer(150);
+
+  preferences.begin("iot-sampah", false);
+  String prefToken = preferences.getString("dev_token", DEVICE_TOKEN);
+  String prefIP    = preferences.getString("local_ip", "");
+  
+  prefToken.toCharArray(savedDeviceToken, 80);
+  prefIP.toCharArray(savedLocalIP, 40);
+  preferences.end();
+
+  Wire.begin(OLED_SDA, OLED_SCL);
+  
+  if(!display.begin(0x3C, true)) {
+    if(!display.begin(0x3D, true)) {
+      Serial.println("[WARNING] Layar OLED tidak terdeteksi! Lanjutkan tanpa OLED...");
+    }
+  }
+
+  // =========================================================================
+  // TAHAP 1: Menunggu penekanan Tombol 2 (GPIO 32) untuk memulai WiFi
+  // =========================================================================
+  unsigned long previousMillis = millis();
+  int barWidth = 0;
+
+  while (true) {
+    if (digitalRead(BTN_SEARCH_WIFI) == LOW) {
+      delay(150); // Debounce untuk memastikan tombol benar-benar ditekan
+      if (digitalRead(BTN_SEARCH_WIFI) == LOW) {
+        Serial.println("[INFO] Tombol 2 ditekan! Memulai koneksi WiFi...");
+        bunyiBuzzer(100);
+        while (digitalRead(BTN_SEARCH_WIFI) == LOW) {
+          delay(10); // Tunggu sampai tombol dilepas
+        }
+        break; // Keluar dari loop tunggu
+      }
+    }
+
+    cekTombolReset();
+
+    if (millis() - previousMillis >= 50) {
+      previousMillis = millis();
+      barWidth += 2;
+      if (barWidth > 128) barWidth = 0;
+
+      display.clearDisplay();
+      display.setTextSize(1);
+      display.setTextColor(SH110X_WHITE);
+      display.setCursor(16, 8);
+      display.print("Tekan Tombol 2");
+      display.setCursor(12, 24);
+      display.print("u/ Mulai WiFi...");
+
+      display.drawRect(14, 46, 100, 10, SH110X_WHITE);
+      int mappedWidth = map(barWidth, 0, 128, 0, 96);
+      display.fillRect(16, 48, mappedWidth, 6, SH110X_WHITE);
+      display.display();
+    }
+    delay(10);
+  }
+
+  // Setelah Tombol 2 ditekan, jalankan WiFiManager
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SH110X_WHITE);
+  display.setCursor(0, 10);
+  display.print("Menghubungkan WiFi..");
+  display.setCursor(0, 26);
+  display.print("Buka AP: SmartTrashBin");
+  display.display();
+
+  wm.setSaveConfigCallback(saveConfigCallback);
+  WiFiManagerParameter custom_token("dev_token", "Device Token Platform", savedDeviceToken, 80);
+  WiFiManagerParameter custom_local_ip("local_ip", "IP Lokal Cadangan (Opsional)", savedLocalIP, 40);
+  
+  wm.addParameter(&custom_token);
+  wm.addParameter(&custom_local_ip);
+  wm.setConnectTimeout(15);
+  wm.setConfigPortalTimeout(180);
+
+  bool res = wm.autoConnect("SmartTrashBin-Setup");
+
+  if (shouldSaveConfig) {
+    preferences.begin("iot-sampah", false);
+    strncpy(savedDeviceToken, custom_token.getValue(), sizeof(savedDeviceToken) - 1);
+    savedDeviceToken[sizeof(savedDeviceToken) - 1] = '\0';
+    strncpy(savedLocalIP, custom_local_ip.getValue(), sizeof(savedLocalIP) - 1);
+    savedLocalIP[sizeof(savedLocalIP) - 1] = '\0';
+    preferences.putString("dev_token", savedDeviceToken);
+    preferences.putString("local_ip", savedLocalIP);
+    preferences.end();
+    Serial.println("[INFO] Konfigurasi baru berhasil disimpan!");
+  }
+
+  bangunUrlServer();
+
+  // =========================================================================
+  // TAHAP 2: WiFi tersambung dan koneksi ESP ke songo.id
+  // =========================================================================
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SH110X_WHITE);
+  display.setCursor(0, 10);
+
+  if (res || WiFi.status() == WL_CONNECTED) {
+    display.print("WiFi Tersambung!");
+    display.setCursor(0, 26);
+    display.print("Konek ke Songo.id...");
+    display.display();
+
+    // Kirim status awal ke songo.id
+    String initPayload = "{\"sensors\":[{\"sensor_label\":\"" + String(SENSOR_LABEL_1) + "\",\"parameter\":\"status_koneksi\",\"nilai\":1,\"satuan\":\"bool\"}]}";
+    kirimDataKeServer(initPayload);
+
+    bunyiBuzzer(80);
+    delay(100);
+    bunyiBuzzer(80);
+    delay(1500);
+  } else {
+    display.print("Mode: OFFLINE / DC");
+    display.setCursor(0, 26);
+    display.print("Gagal ke Songo.id");
+    display.display();
+    delay(1500);
+  }
+
+  // =========================================================================
+  // TAHAP 3: Menyiapkan sensor dan kalibrasi jarak tempat sampah
+  // =========================================================================
+  unsigned long startMillis = millis();
+  barWidth = 0;
+  while (millis() - startMillis < 2500) {
+    barWidth = map(millis() - startMillis, 0, 2500, 0, 96);
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SH110X_WHITE);
+    display.setCursor(0, 10);
+    display.print("Menyiapkan Sensor...");
+    display.setCursor(0, 26);
+    display.print("Kalibrasi Jarak...");
+    display.drawRect(14, 45, 100, 10, SH110X_WHITE); 
+    display.fillRect(16, 47, barWidth, 6, SH110X_WHITE); 
+    display.display();
+    delay(25);
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setCursor(0, 15);
+  display.print("Mengukur Wadah...");
+  display.display();
+  
+  delay(500);
+  tinggiTempatSampah = bacaJarak(TRIG1_PIN, ECHO1_PIN);
+  
+  if (tinggiTempatSampah <= 20.0 || tinggiTempatSampah > 100.0) {
+    tinggiTempatSampah = 40.0; // Fallback default aman
+  }
+
+  bunyiBuzzer(500);
+  lastUpdateMillis = millis() - intervalUpdate; 
+}
+
+void loop() {
+  cekTombolReset();
+  cekTombolHalaman();
+
+  if (halamanTampilan == 3) {
+    if (millis() - lastAnimMillis >= intervalAnim) {
+      lastAnimMillis = millis();
+      perbaruiTampilanOLED();
+    }
+  }
+
+  // Alarm berkala jika sensor error
+  if (sensor1Error || sensor2Error) {
+    if (millis() - lastAlarmMillis >= intervalAlarm) {
+      lastAlarmMillis = millis();
+      bunyiBuzzer(250); 
+      
+      jarakSonar1 = bacaJarak(TRIG1_PIN, ECHO1_PIN);
+      delay(30);
+      jarakSonar2 = bacaJarak(TRIG2_PIN, ECHO2_PIN);
+
+      sensor1Error = (jarakSonar1 < 2.0);
+      sensor2Error = (jarakSonar2 < 2.0);
+
+      if (!sensor1Error && !sensor2Error) {
+        kapasitasPersen = ((tinggiTempatSampah - jarakSonar1) / tinggiTempatSampah) * 100.0;
+        if (kapasitasPersen < 0)   kapasitasPersen = 0;
+        if (kapasitasPersen > 100) kapasitasPersen = 100;
+
+        statusSistem = "Normal";
+        if (kapasitasPersen > 80.0 && jarakSonar2 > (tinggiTempatSampah * 0.7) && jarakSonar2 > 0) {
+          statusSistem = "Bridging";
+        } else if (kapasitasPersen >= 90.0 || jarakSonar1 <= 5.0) {
+          statusSistem = "Penuh";
+        }
+        perbaruiTampilanOLED();
+      }
+    }
+  }
+
+  // Pengiriman data telemetry rutin ke server setiap 5 detik
+  if (millis() - lastUpdateMillis >= intervalUpdate) {
+    lastUpdateMillis = millis();
+
+    jarakSonar1 = bacaJarak(TRIG1_PIN, ECHO1_PIN);
+    delay(30);
+    jarakSonar2 = bacaJarak(TRIG2_PIN, ECHO2_PIN);
+
+    sensor1Error = (jarakSonar1 < 2.0);
+    sensor2Error = (jarakSonar2 < 2.0);
+
+    if (sensor1Error || sensor2Error) {
+      lastAlarmMillis = millis();
+      bunyiBuzzer(250);
+    }
+
+    if (!sensor1Error) {
+      kapasitasPersen = ((tinggiTempatSampah - jarakSonar1) / tinggiTempatSampah) * 100.0;
+      if (kapasitasPersen < 1)   kapasitasPersen = 1;   
+      if (kapasitasPersen > 100) kapasitasPersen = 100;
+
+      statusSistem = "Normal";
+      if (!sensor2Error && kapasitasPersen > 80.0 && jarakSonar2 > (tinggiTempatSampah * 0.7)) {
+        statusSistem = "Bridging";
+      } else if (kapasitasPersen >= 90.0 || jarakSonar1 <= 5.0) {
+        statusSistem = "Penuh";
+      }
+    }
+
+    perbaruiTampilanOLED();
+
+    // Songo.id tetap terkoneksi dan mengirim data
+    if (WiFi.status() == WL_CONNECTED) {
+      float safeSonar1 = (jarakSonar1 >= 2.0 && jarakSonar1 < 400.0) ? jarakSonar1 : 0.0;
+      float safeKapasitas = (!sensor1Error) ? kapasitasPersen : 0.0;
+      float safeTinggi = (tinggiTempatSampah > 0) ? tinggiTempatSampah : 40.0;
+      
+      float safeSonar2 = jarakSonar2;
+      if (safeSonar2 < 2.0 || safeSonar2 > (tinggiTempatSampah * 1.5)) {
+        safeSonar2 = 0.0;
+      }
+
+      String jsonPayload = "{\"sensors\":[";
+      jsonPayload += "{\"sensor_label\":\"" + String(SENSOR_LABEL_1) + "\",\"parameter\":\"jarak_sonar1\",\"nilai\":" + String(safeSonar1, 1) + ",\"satuan\":\"cm\"},";
+      jsonPayload += "{\"sensor_label\":\"" + String(SENSOR_LABEL_1) + "\",\"parameter\":\"kapasitas\",\"nilai\":" + String(safeKapasitas, 1) + ",\"satuan\":\"%\"},";
+      jsonPayload += "{\"sensor_label\":\"" + String(SENSOR_LABEL_1) + "\",\"parameter\":\"tinggi_wadah\",\"nilai\":" + String(safeTinggi, 1) + ",\"satuan\":\"cm\"},";
+      jsonPayload += "{\"sensor_label\":\"" + String(SENSOR_LABEL_2) + "\",\"parameter\":\"jarak_sonar2\",\"nilai\":" + String(safeSonar2, 1) + ",\"satuan\":\"cm\"}";
+      jsonPayload += "]}";
+      
+      kirimDataKeServer(jsonPayload);
+          
+      if (halamanTampilan == 2) {
+        perbaruiTampilanOLED();
+      }
+    } else {
+      statusHTTP = "Offline";
+      if (halamanTampilan == 2) {
+        perbaruiTampilanOLED();
+      }
+      Serial.println("[INFO] Pengiriman dilewati: WiFi terputus.");
+    }
+  }
+
+  delay(20); 
+}

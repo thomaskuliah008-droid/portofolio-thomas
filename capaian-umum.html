@@ -86,7 +86,7 @@
             <section class="page-view active">
                 <div class="page-header">
                     <h2>📚 Capaian Umum (RPS &amp; Catatan Perkuliahan)</h2>
-                    <p>Rincian capaian mata kuliah dasar, praktikum umum, serta dokumentasi pembelajaran.</p>
+                    <p>Rincian capaian mata kuliah umum, praktikum umum, serta dokumentasi pembelajaran.</p>
                 </div>
 
                 <div class="cards-stack">
@@ -122,8 +122,8 @@
 
                     <!-- CAPAIAN UMUM 2 -->
                     <div class="soft-card modul-card-accent">
-                        <h3>Capaian 2: Anatomi, Fisiologi &amp; Keselamatan Kerja (K3)</h3>
-                        <p>Pemahaman sistem organ tubuh manusia yang berkaitan dengan instrumentasi medis serta prosedur keselamatan kerja dan kelistrikan di fasilitas kesehatan.</p>
+                        <h3>Capaian 2: Proyek Komputer Jaringan &amp; Smart Trash Bin</h3>
+                        <p>Perancangan purwarupa sistem pemantauan kapasitas tempat sampah (<em>Smart Trash Bin</em>) berbasis mikrokontroler/sensor serta dasbor web monitoring IoT terhubung jaringan.</p>
 
                         <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-2" onclick="toggleBukti('bukti-umum-2', this)">
                             <span>📂 Bukti: Pratinjau &amp; Unduh Dokumentasi</span>
@@ -133,18 +133,129 @@
                         <div id="bukti-umum-2" class="bukti-panel">
                             <p class="bukti-desc">
                                 <strong>Rincian Capaian:</strong><br>
-                                • Pemetaan parameter fisiologis (sinyal biopotensial, tekanan darah, respirasi) terhadap sensor elektromedis.<br>
-                                • Penerapan standar K3 laboratorium dan penanganan perangkat medis secara aman.
+                                • Perakitan prototipe fisik <em>Smart Trash Bin</em> dengan pembacaan jarak/kapasitas (Sonar 1 &amp; Sonar 2), layar status, tombol/sakelar kontrol, dan modul daya.<br>
+                                • Integrasi perangkat ke platform monitoring web (<em>IoT UAS Platform</em> — <em>Sistem Monitoring Kapasitas Tempat Sampah</em>, perangkat <code>ESP32-008</code>) untuk memantau status koneksi dan data sensor secara daring.
                             </p>
 
-                            <div class="bukti-preview-single">
-                                <p class="bukti-caption">Pratinjau Dokumentasi:</p>
-                                <img src="assets/img/capaian-umum-2.png" alt="Preview Capaian Umum 2" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=Foto+Capaian+Umum+2'">
+                            <div class="bukti-preview-grid">
+                                <div>
+                                    <p class="bukti-caption">1. Prototipe Fisik Smart Trash Bin &amp; Modul Sensor</p>
+                                    <img src="assets/img/skj-1.jpeg" alt="Prototipe Fisik Smart Trash Bin, Sensor Sonar, dan Modul Daya" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=skj-1.jpg+Belum+Tersedia'">
+                                </div>
+                                <div>
+                                    <p class="bukti-caption">2. Dasbor Monitoring Web (ESP32-008)</p>
+                                    <img src="assets/img/web-skj-1.png" alt="Dasbor Web IoT UAS Platform - Sistem Monitoring Kapasitas Tempat Sampah" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=web-skj-1.png+Belum+Tersedia'">
+                                </div>
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/capaian-umum-2.png" download class="btn-download btn-primary">
-                                    📥 Unduh Foto (.PNG)
+                                <a href="assets/img/skj-1.jpeg" download class="btn-download btn-primary">
+                                    📥 Unduh Foto Prototipe (.JPG)
+                                </a>
+                                <a href="assets/img/web-skj-1.png" download class="btn-download btn-success">
+                                    📥 Unduh Tangkapan Dasbor (.PNG)
+                                </a>
+                                <a href="assets/docs/kode-skj-1.txt" download class="btn-download btn-warning">
+                                    💻 Unduh Kode ESP32 (.TXT)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 3 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 3: Trial &amp; Error Sistem Smart Trash Bin</h3>
+                        <p>Proses pengujian awal, pemasangan kabel jumper, resistor, terminal blok, serta pengecekan respons mikrokontroler dan sensor pada <em>breadboard</em> sebelum finalisasi perangkat.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-3" onclick="toggleBukti('bukti-umum-3', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Dokumentasi</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-3" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Capaian:</strong><br>
+                                • Pengujian koneksi sensor ultrasonik, jaringan kabel <em>jumper</em>, resistor pembagi/pengaman, dan modul mikrokontroler pada <em>breadboard</em>.<br>
+                                • Identifikasi serta perbaikan kesalahan kabel, kontak, atau konfigurasi pin selama tahap <em>trial and error</em>.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Trial &amp; Error Rangkaian Smart Trash Bin:</p>
+                                <img src="assets/img/skj-2.jpg" alt="Trial and Error Rangkaian Smart Trash Bin pada Breadboard dan Mikrokontroler" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=skj-2.jpg+Belum+Tersedia'">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/skj-2.jpg" download class="btn-download btn-primary">
+                                    📥 Unduh Foto Trial &amp; Error (.JPG)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 4 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 4: Pembuatan PCB Pertama</h3>
+                        <p>Praktik pembuatan papan sirkuit cetak (PCB) pertama beserta pengujian integrasi mikrokontroler, layar karakter, dan pembacaan sensor sambil memantau kode program.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-4" onclick="toggleBukti('bukti-umum-4', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Dokumentasi</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-4" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Capaian:</strong><br>
+                                • Perakitan dan pengujian awal PCB pertama yang terhubung dengan modul mikrokontroler, layar LCD karakter, dan sensor.<br>
+                                • Verifikasi keluaran pembacaan (seperti suhu &amp; kelembapan pada layar) serta pengujian kode program di editor.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau PCB Pertama &amp; Pengujian Sistem:</p>
+                                <img src="assets/img/gem-1.jpg" alt="Pembuatan PCB Pertama dan Pengujian Sistem dengan Mikrokontroler dan LCD" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=gem-1.jpg+Belum+Tersedia'">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/gem-1.jpg" download class="btn-download btn-primary">
+                                    📥 Unduh Foto PCB Pertama (.JPG)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 5 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 5: Pembuatan &amp; Pengujian PCB Flip-Flop Sederhana</h3>
+                        <p>Perancangan dan perakitan papan PCB rangkaian <em>flip-flop</em> sederhana (transistor, kapasitor, resistor, dan LED) serta pengujian saat sistem aktif berjalan.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-5" onclick="toggleBukti('bukti-umum-5', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Dokumentasi (2 Foto)</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-5" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Capaian:</strong><br>
+                                • Pemasangan komponen resistor, kapasitor elektrolit, transistor, terminal daya, dan LED pada papan PCB <em>flip-flop</em> sederhana.<br>
+                                • Pengujian catu daya dan pengamatan nyala/peralihan indikator LED saat rangkaian/sistem berjalan.
+                            </p>
+
+                            <div class="bukti-preview-grid">
+                                <div>
+                                    <p class="bukti-caption">1. Perakitan PCB Flip-Flop Sederhana</p>
+                                    <img src="assets/img/rl-1.jpeg" alt="Papan PCB Flip-Flop Sederhana dengan Komponen Resistor, Kapasitor, Transistor, dan LED" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=rl-1.jpg+Belum+Tersedia'">
+                                </div>
+                                <div>
+                                    <p class="bukti-caption">2. Saat Sistem Berjalan</p>
+                                    <img src="assets/img/rl2.jpeg" alt="Rangkaian PCB Flip-Flop Saat Sistem Berjalan dengan Indikator LED Menyala" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=rl2.jpg+Belum+Tersedia'">
+                                </div>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/rl-1.jpeg" download class="btn-download btn-primary">
+                                    📥 Unduh PCB Flip-Flop (.JPEG)
+                                </a>
+                                <a href="assets/img/rl2.jpeg" download class="btn-download btn-success">
+                                    📥 Unduh Saat Berjalan (.JPEG)
                                 </a>
                             </div>
                         </div>
