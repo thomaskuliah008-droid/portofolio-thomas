@@ -1,0 +1,274 @@
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <DHT.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SH110X.h>
+#include <ESP32Servo.h>
+
+// Wi-Fi & MQTT Credentials
+const char* WIFI_SSID = "CirkitWifi";
+const char* WIFI_PASSWORD = "";
+const char* MQTT_HOST = "mqtt-dashboard.com";
+const uint16_t MQTT_PORT = 1883;
+const char* MQTT_TOPIC = "tem008";          // Topik publish data DHT11
+const char* MQTT_SUB_TOPIC = "tem008servo"; // Topik subscribe kontrol servo
+
+// Pin Definitions
+#define DHT_PIN 4
+#define DHT_TYPE DHT11
+#define TRIG_PIN 5
+#define ECHO_PIN 18
+#define SERVO1_PIN 19
+#define SERVO2_PIN 23
+#define RGB_RED_PIN 25
+#define RGB_GREEN_PIN 26
+#define RGB_BLUE_PIN 27
+#define OLED_ADDRESS 0x3C
+
+WiFiClient wifiClient;
+PubSubClient mqtt(wifiClient);
+DHT dht(DHT_PIN, DHT_TYPE);
+Adafruit_SH1106G display(128, 64, &Wire, -1);
+Servo servo1;
+Servo servo2;
+
+// Timing Variables
+unsigned long lastDhtPublish = 0;
+unsigned long lastDistanceRead = 0;
+unsigned long lastServoPublish = 0;
+unsigned long lastDisplayUpdate = 0;
+unsigned long lastRgbUpdate = 0;
+unsigned long lastMqttAttempt = 0;
+unsigned long lastWifiAttempt = 0;
+
+const unsigned long dhtPublishInterval = 10000UL;
+const unsigned long distanceReadInterval = 2000UL;
+const unsigned long servoPublishInterval = 5000UL;
+const unsigned long displayInterval = 1000UL;
+const unsigned long rgbInterval = 1500UL; // Ganti warna RGB tiap 1.5 detik
+const unsigned long mqttRetryInterval = 5000UL;
+const unsigned long wifiRetryInterval = 10000UL;
+
+bool wifiStarted = false;
+bool displayReady = false;
+int servo1Angle = 90;
+int servo2Angle = 90;
+float lastTemperature = NAN;
+float lastHumidity = NAN;
+float lastDistanceCm = NAN;
+
+// Fungsi untuk menggerakkan Servo 1
+void setServo1(int angle) {
+  angle = constrain(angle, 0, 180);
+  if (angle != servo1Angle) {
+    servo1Angle = angle;
+    servo1.write(servo1Angle);
+  }
+}
+
+// Fungsi untuk menggerakkan Servo 2
+void setServo2(int angle) {
+  angle = constrain(angle, 0, 180);
+  if (angle != servo2Angle) {
+    servo2Angle = angle;
+    servo2.write(servo2Angle);
+  }
+}
+
+// Callback pesan MQTT masuk untuk kontrol servo
+void mqttCallback(char* topic, byte* payload, unsigned int length) {
+  String message = "";
+  for (unsigned int i = 0; i < length; i++) {
+    message += (char)payload[i];
+  }
+  message.trim();
+
+  Serial.print("Pesan masuk [");
+  Serial.print(topic);
+  Serial.print("]: ");
+  Serial.println(message);
+
+  if (String(topic) == MQTT_SUB_TOPIC && message.length() > 0) {
+    // Cek apakah ada pemisah koma (misal: "45,135" untuk servo 1 dan 2 terpisah)
+    int commaIndex = message.indexOf(',');
+    if (commaIndex != -1) {
+      int angle1 = message.substring(0, commaIndex).toInt();
+      int angle2 = message.substring(commaIndex + 1).toInt();
+      setServo1(angle1);
+      setServo2(angle2);
+      Serial.printf("Servo 1 -> %d deg, Servo 2 -> %d deg\n", servo1Angle, servo2Angle);
+    } else {
+      // Jika hanya satu angka, gerakkan kedua servo ke sudut yang sama
+      bool isNumeric = true;
+      for (unsigned int i = 0; i < message.length(); i++) {
+        if (!isDigit(message[i])) { isNumeric = false; break; }
+      }
+      if (isNumeric) {
+        int targetAngle = message.toInt();
+        setServo1(targetAngle);
+        setServo2(targetAngle);
+        Serial.printf("Kedua Servo digerakkan ke: %d deg\n", targetAngle);
+      }
+    }
+  }
+}
+
+void startOrRetryWiFi(unsigned long now) {
+  if (WiFi.status() == WL_CONNECTED) return;
+  if (!wifiStarted || now - lastWifiAttempt >= wifiRetryInterval) {
+    lastWifiAttempt = now;
+    wifiStarted = true;
+    Serial.println("Mencoba menghubungkan WiFi...");
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  }
+}
+
+void tryMQTT(unsigned long now) {
+  if (mqtt.connected() || WiFi.status() != WL_CONNECTED) return;
+  if (now - lastMqttAttempt < mqttRetryInterval) return;
+  lastMqttAttempt = now;
+  String clientId = "ESP32-tem008-" + String((uint32_t)ESP.getEfuseMac(), HEX);
+  if (mqtt.connect(clientId.c_str())) {
+    Serial.println("MQTT terhubung");
+    mqtt.subscribe(MQTT_SUB_TOPIC);
+  } else {
+    Serial.print("MQTT gagal, state=");
+    Serial.println(mqtt.state());
+  }
+}
+
+// Baca jarak HC-SR04 (hanya untuk lokal/OLED)
+float readDistanceCm() {
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG_PIN, LOW);
+  unsigned long duration = pulseIn(ECHO_PIN, HIGH, 30000UL);
+  if (duration == 0) return NAN;
+  return (duration * 0.0343f) / 2.0f;
+}
+
+// LED RGB menyala secara acak
+void updateRgbRandom() {
+  digitalWrite(RGB_RED_PIN, random(0, 2));
+  digitalWrite(RGB_GREEN_PIN, random(0, 2));
+  digitalWrite(RGB_BLUE_PIN, random(0, 2));
+}
+
+void updateDisplay() {
+  if (!displayReady) return;
+  display.clearDisplay();
+  display.setTextColor(SH110X_WHITE);
+  display.setTextSize(1);
+  
+  display.setCursor(0, 0);
+  display.print("Suhu: ");
+  if (isnan(lastTemperature)) display.println("-- C");
+  else { display.print(lastTemperature, 1); display.println(" C"); }
+
+  display.setCursor(0, 12);
+  display.print("Lembap: ");
+  if (isnan(lastHumidity)) display.println("-- %");
+  else { display.print(lastHumidity, 1); display.println(" %"); }
+
+  display.setCursor(0, 24);
+  display.print("Jarak: ");
+  if (isnan(lastDistanceCm)) display.println("-- cm");
+  else { display.print(lastDistanceCm, 1); display.println(" cm"); }
+
+  display.setCursor(0, 36);
+  display.print("Sv1:");
+  display.print(servo1Angle);
+  display.print(" Sv2:");
+  display.print(servo2Angle);
+
+  display.setCursor(0, 48);
+  display.print("WiFi:");
+  display.print(WiFi.status() == WL_CONNECTED ? "OK" : "DC");
+  display.print(" MQTT:");
+  display.print(mqtt.connected() ? "OK" : "Wait");
+
+  display.display();
+}
+
+void publishPayload(const String& payload) {
+  if (!mqtt.connected()) return;
+  if (mqtt.publish(MQTT_TOPIC, payload.c_str())) {
+    Serial.print("Berhasil kirim ke MQTT [tem008]: ");
+    Serial.println(payload);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  
+  displayReady = display.begin(OLED_ADDRESS, true);
+  if (displayReady) {
+    display.clearDisplay();
+    display.setTextColor(SH110X_WHITE);
+    display.setTextSize(1);
+    display.setCursor(0, 0);
+    display.println("Inisialisasi Sistem...");
+    display.display();
+  }
+
+  dht.begin();
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  digitalWrite(TRIG_PIN, LOW);
+
+  pinMode(RGB_RED_PIN, OUTPUT);
+  pinMode(RGB_GREEN_PIN, OUTPUT);
+  pinMode(RGB_BLUE_PIN, OUTPUT);
+
+  servo1.setPeriodHertz(50);
+  servo1.attach(SERVO1_PIN, 500, 2400);
+  servo1.write(servo1Angle);
+
+  servo2.setPeriodHertz(50);
+  servo2.attach(SERVO2_PIN, 500, 2400);
+  servo2.write(servo2Angle);
+
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+  mqtt.setCallback(mqttCallback);
+  startOrRetryWiFi(millis());
+}
+
+void loop() {
+  unsigned long now = millis();
+  startOrRetryWiFi(now);
+  if (WiFi.status() == WL_CONNECTED) mqtt.loop();
+  tryMQTT(now);
+
+  // 1. Update LED RGB Acak
+  if (now - lastRgbUpdate >= rgbInterval) {
+    lastRgbUpdate = now;
+    updateRgbRandom();
+  }
+
+  // 2. Baca HC-SR04 secara berkala (hanya untuk OLED)
+  if (now - lastDistanceRead >= distanceReadInterval) {
+    lastDistanceRead = now;
+    lastDistanceCm = readDistanceCm();
+  }
+
+  // 3. Baca DHT11 dan kirim ke MQTT [tem008] (Format: suhu:kelembaban)
+  if (now - lastDhtPublish >= dhtPublishInterval) {
+    lastDhtPublish = now;
+    lastHumidity = dht.readHumidity();
+    lastTemperature = dht.readTemperature();
+    if (!isnan(lastTemperature) && !isnan(lastHumidity)) {
+      String payload = String(lastTemperature, 1) + ":" + String(lastHumidity, 1);
+      publishPayload(payload);
+    }
+  }
+
+  // 4. Update Layar OLED SH1106
+  if (now - lastDisplayUpdate >= displayInterval) {
+    lastDisplayUpdate = now;
+    updateDisplay();
+  }
+}

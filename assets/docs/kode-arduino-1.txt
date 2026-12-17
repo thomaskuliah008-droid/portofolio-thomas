@@ -1,0 +1,126 @@
+// C++ code
+//
+#include <Adafruit_LiquidCrystal.h>
+
+#include <Servo.h>
+
+int btn = 0;
+
+int btn2 = 0;
+
+int btn3 = 0;
+
+int btn4 = 0;
+
+Adafruit_LiquidCrystal lcd_1(0);
+
+Servo servo_13;
+
+Servo servo_12;
+
+void setup()
+{
+  pinMode(2, INPUT);
+  pinMode(4, INPUT);
+  pinMode(5, INPUT);
+  pinMode(6, INPUT);
+  lcd_1.begin(16, 2);
+  pinMode(9, OUTPUT);
+  pinMode(3, OUTPUT);
+  pinMode(11, OUTPUT);
+  servo_13.attach(13, 500, 2500);
+  servo_12.attach(12, 500, 2500);
+
+  lcd_1.setCursor(2, 0);
+  lcd_1.print("KALIBRASI...");
+  delay(3000); // Wait for 3000 millisecond(s)
+  lcd_1.clear();
+  servo_13.write(90);
+  servo_12.write(90);
+  delay(1000); // Wait for 1000 millisecond(s)
+  lcd_1.setBacklight(1);
+  delay(1000); // Wait for 1000 millisecond(s)
+  lcd_1.blink();
+  lcd_1.setCursor(2, 0);
+  lcd_1.print("TEKAN BTTN 1");
+}
+
+void loop()
+{
+  btn = digitalRead(2);
+  btn2 = digitalRead(4);
+  btn3 = digitalRead(5);
+  btn4 = digitalRead(6);
+
+  if (btn == HIGH) {
+    lcd_1.clear();
+    delay(1000); // Wait for 1000 millisecond(s)
+    digitalWrite(9, HIGH);
+    delay(2000); // Wait for 2000 millisecond(s)
+    digitalWrite(3, HIGH);
+    delay(3000); // Wait for 3000 millisecond(s)
+    digitalWrite(11, HIGH);
+    delay(4000); // Wait for 4000 millisecond(s)
+    lcd_1.blink();
+    lcd_1.setCursor(3, 0);
+    lcd_1.print("LOADING...");
+    delay(3000); // Wait for 3000 millisecond(s)
+    lcd_1.clear();
+    delay(1000); // Wait for 1000 millisecond(s)
+    lcd_1.setCursor(1, 0);
+    lcd_1.print("TEKAN BTTN 2/3");
+    delay(3000); // Wait for 3000 millisecond(s)
+  }
+
+  if (btn2 == HIGH) {
+    lcd_1.clear();
+    delay(1000); // Wait for 1000 millisecond(s)
+    lcd_1.setBacklight(1);
+    lcd_1.setCursor(2, 0);
+    lcd_1.print("SERVO A (45)");
+    delay(1000); // Wait for 1000 millisecond(s)
+    servo_13.write(45);
+    delay(5000); // Wait for 5000 millisecond(s)
+    lcd_1.clear();
+    delay(1000); // Wait for 1000 millisecond(s)
+    lcd_1.setCursor(2, 0);
+    lcd_1.print("TERUS BTTN 3");
+    lcd_1.setCursor(2, 1);
+    lcd_1.print("RESET BTTN 4");
+  }
+
+  if (btn3 == HIGH) {
+    lcd_1.clear();
+    delay(2000); // Wait for 2000 millisecond(s)
+    lcd_1.setBacklight(1);
+    delay(250); // Wait for 250 millisecond(s)
+    lcd_1.setCursor(2, 0);
+    lcd_1.print("SERVO A (120)");
+    lcd_1.setCursor(2, 1);
+    lcd_1.print("SERVO B (45)");
+    delay(1000); // Wait for 1000 millisecond(s)
+    servo_13.write(120);
+    servo_12.write(45);
+    delay(5000); // Wait for 5000 millisecond(s)
+    lcd_1.clear();
+    delay(1000); // Wait for 1000 millisecond(s)
+    lcd_1.setCursor(4, 0);
+    lcd_1.print("RESTART?");
+    delay(1000); // Wait for 1000 millisecond(s)
+    lcd_1.setCursor(2, 1);
+    lcd_1.print("TEKAN BTTN 4");
+  }
+
+  if (btn4 == HIGH) {
+    lcd_1.clear();
+    servo_13.write(90);
+    servo_12.write(90);
+    digitalWrite(9, LOW);
+    digitalWrite(3, LOW);
+    digitalWrite(11, LOW);
+    delay(3000); // Wait for 3000 millisecond(s)
+    lcd_1.setBacklight(1);
+    lcd_1.setCursor(2, 0);
+    lcd_1.print("TEKAN BTTN 1");
+  }
+}
