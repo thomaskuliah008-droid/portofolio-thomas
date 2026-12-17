@@ -881,3 +881,79 @@ body {
     background: rgba(255, 255, 255, 0.22);
     transform: scale(1.08);
 }
+
+/* ================= 3 KARAKTER DI SEKITAR JUDUL HERO ================= */
+.hero-welcome-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 8px;
+}
+
+.hero-characters-row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: -24px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero-character-peek {
+    width: 144px;
+    height: 112px;
+    object-fit: cover;
+    object-position: 50% 12%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+}
+
+.hero-character-side {
+    width: 112px;
+    height: 106px;
+    object-fit: cover;
+    object-position: 50% 10%;
+    border-radius: 14px;
+    -webkit-mask-image:
+        linear-gradient(to bottom, #000 55%, transparent 100%),
+        radial-gradient(circle, #000 65%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.hero-char-left {
+    transform: translateY(6px) rotate(-3deg);
+}
+
+.hero-char-right {
+    transform: translateY(6px) rotate(3deg);
+}
+
+.hero-welcome-title {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .hero-characters-row {
+        gap: 4px;
+        margin-bottom: -18px;
+    }
+
+    .hero-character-peek {
+        width: 112px;
+        height: 92px;
+    }
+
+    .hero-character-side {
+        width: 84px;
+        height: 86px;
+    }
+}
