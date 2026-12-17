@@ -226,9 +226,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function openLightbox(img) {
         resetTransform();
+        const figureCaption = img.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt || "";
-        lightboxCaption.textContent = img.alt || "";
+        lightboxCaption.textContent = figureCaption || img.alt || "";
         lightbox.classList.add("is-open");
         document.body.style.overflow = "hidden";
     }
@@ -239,8 +240,9 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(resetTransform, 320);
     }
 
-    // Klik kiri pada gambar .bukti-img
-    document.querySelectorAll(".bukti-img").forEach(img => {
+    // Klik kiri pada gambar yang mendukung lightbox
+    const zoomableSelector = ".bukti-img, .pengalaman-portrait-img, .biodata-stacked-photo";
+    document.querySelectorAll(zoomableSelector).forEach(img => {
         img.addEventListener("click", (e) => {
             e.stopPropagation();
             if (img.style.display === "none") return;
