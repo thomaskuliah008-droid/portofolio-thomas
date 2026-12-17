@@ -376,6 +376,11 @@ body {
     will-change: transform;
 }
 
+.soft-card ul ul {
+    padding-left: 28px;
+    margin-top: 6px;
+}
+
 .soft-card:hover {
     box-shadow: var(--shadow-hover);
 }
