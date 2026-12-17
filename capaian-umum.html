@@ -9,7 +9,7 @@
 </head>
 <body class="dim-theme">
 
-  <!-- TOP NAVBAR KANAN ATAS -->
+    <!-- TOP NAVBAR KANAN ATAS -->
     <header class="top-navbar">
         <a href="index.html" class="nav-brand">
             <div class="avatar">T</div>
@@ -22,7 +22,7 @@
         <nav class="nav-menu-right">
             <a href="index.html" class="top-nav-link">Selamat Datang</a>
 
-            <!-- MENU DROPDOWN 1: BIODATA (BERTINGKAT) -->
+            <!-- MENU DROPDOWN 1: BIODATA -->
             <div class="nav-dropdown">
                 <button type="button" class="top-nav-link">
                     <span>Biodata</span>
@@ -30,19 +30,17 @@
                 </button>
                 <div class="dropdown-panel">
                     <a href="biodata-mahasiswa.html" class="dropdown-item">🎓 Biodata Mahasiswa</a>
-
-                        <!-- SUB-DROPDOWN: BIODATA UMUM -> KONTAK -->
-                        <div class="dropdown-submenu">
-                            <a href="biodata-umum.html" class="dropdown-item submenu-trigger">
-                                <span>👤 Biodata Umum</span>
-                            </a>
-                        </div>
+                    <div class="dropdown-submenu">
+                        <a href="biodata-umum.html" class="dropdown-item submenu-trigger">
+                            <span>👤 Biodata Umum</span>
+                        </a>
                     </div>
                 </div>
-            
+            </div>
+
             <a href="kontak.html" class="top-nav-link">Kontak</a>
 
-           <!-- MENU DROPDOWN 3: CAPAIAN -->
+            <!-- MENU DROPDOWN 2: BUKTI CAPAIAN -->
             <div class="nav-dropdown">
                 <button type="button" class="top-nav-link">
                     <span>Bukti Capaian</span>
@@ -55,7 +53,8 @@
             </div>
 
             <a href="kemampuan-akademik.html" class="top-nav-link">Kemampuan Akademik</a>
-            <!-- MENU DROPDOWN 3: CAPAIAN -->
+
+            <!-- MENU DROPDOWN 3: KEPERLUAN AKADEMIK -->
             <div class="nav-dropdown">
                 <button type="button" class="top-nav-link">
                     <span>Keperluan Akademik</span>
@@ -66,6 +65,7 @@
                     <a href="informasi-website.html" class="dropdown-item">🌐 Informasi Website</a>
                 </div>
             </div>
+
             <a href="nilai.html" class="top-nav-link">Prediksi Nilai</a>
 
             <!-- Tombol Ganti Tema -->
@@ -89,7 +89,7 @@
                     <p>Rincian capaian mata kuliah umum, praktikum umum, serta dokumentasi pembelajaran.</p>
                 </div>
 
-                <div class="cards-stack">
+                <div class="cards-grid-2">
                     <!-- CAPAIAN UMUM 1 -->
                     <div class="soft-card modul-card-accent">
                         <h3>Capaian 1: Dokumentasi Pengembangan &amp; Publikasi Repositori Portofolio</h3>
@@ -102,20 +102,18 @@
 
                         <div id="bukti-umum-1" class="bukti-panel">
                             <p class="bukti-desc">
-                                <strong>Rincian Capaian:</strong><br>
+                                <strong>Rincian Isi Bukti:</strong><br>
                                 • Penyuntingan struktur halaman web dan penyesuaian aset pada direktori proyek <code>portofolio-statis</code>.<br>
                                 • Sinkronisasi perubahan kode melalui terminal Git menuju repositori <code>portofolio-thomas.git</code>.
                             </p>
 
                             <div class="bukti-preview-single">
                                 <p class="bukti-caption">Pratinjau Dokumentasi:</p>
-                                <img src="assets/img/bukti-coding.png" alt="Preview Capaian Umum 1 - Dokumentasi Pengembangan Portofolio" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=bukti-coding.jpg+Belum+Tersedia'">
+                                <img src="assets/img/bukti-coding.png" alt="Preview Capaian Umum 1 - Dokumentasi Pengembangan Portofolio" class="bukti-img" onerror="this.alt='Gambar bukti-coding.png belum tersedia'; this.style.display='none';">
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/bukti-coding.png" download class="btn-download btn-primary">
-                                    📥 Unduh Foto (.PNG)
-                                </a>
+                                <a href="assets/img/bukti-coding.png" download class="btn-download btn-primary">📥 Unduh Foto (.PNG)</a>
                             </div>
                         </div>
                     </div>
@@ -132,32 +130,26 @@
 
                         <div id="bukti-umum-2" class="bukti-panel">
                             <p class="bukti-desc">
-                                <strong>Rincian Capaian:</strong><br>
+                                <strong>Rincian Isi Bukti:</strong><br>
                                 • Perakitan prototipe fisik <em>Smart Trash Bin</em> dengan pembacaan jarak/kapasitas (Sonar 1 &amp; Sonar 2), layar status, tombol/sakelar kontrol, dan modul daya.<br>
                                 • Integrasi perangkat ke platform monitoring web (<em>IoT UAS Platform</em> — <em>Sistem Monitoring Kapasitas Tempat Sampah</em>, perangkat <code>ESP32-008</code>) untuk memantau status koneksi dan data sensor secara daring.
                             </p>
 
                             <div class="bukti-preview-grid">
                                 <div>
-                                    <p class="bukti-caption">1. Prototipe Fisik Smart Trash Bin &amp; Modul Sensor</p>
-                                    <img src="assets/img/skj-1.jpeg" alt="Prototipe Fisik Smart Trash Bin, Sensor Sonar, dan Modul Daya" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=skj-1.jpg+Belum+Tersedia'">
+                                    <p class="bukti-caption">1. Prototipe Fisik Smart Trash Bin</p>
+                                    <img src="assets/img/skj-1.jpeg" alt="Prototipe Fisik Smart Trash Bin, Sensor Sonar, dan Modul Daya" class="bukti-img" onerror="this.alt='Gambar skj-1.jpg belum tersedia'; this.style.display='none';">
                                 </div>
                                 <div>
                                     <p class="bukti-caption">2. Dasbor Monitoring Web (ESP32-008)</p>
-                                    <img src="assets/img/web-skj-1.png" alt="Dasbor Web IoT UAS Platform - Sistem Monitoring Kapasitas Tempat Sampah" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=web-skj-1.png+Belum+Tersedia'">
+                                    <img src="assets/img/web-skj-1.png" alt="Dasbor Web IoT UAS Platform - Sistem Monitoring Kapasitas Tempat Sampah" class="bukti-img" onerror="this.alt='Gambar web-skj-1.png belum tersedia'; this.style.display='none';">
                                 </div>
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/skj-1.jpeg" download class="btn-download btn-primary">
-                                    📥 Unduh Foto Prototipe (.JPG)
-                                </a>
-                                <a href="assets/img/web-skj-1.png" download class="btn-download btn-success">
-                                    📥 Unduh Tangkapan Dasbor (.PNG)
-                                </a>
-                                <a href="assets/docs/kode-skj-1.txt" download class="btn-download btn-warning">
-                                    💻 Unduh Kode ESP32 (.TXT)
-                                </a>
+                                <a href="assets/img/skj-1.jpeg" download class="btn-download btn-primary">📥 Unduh Prototipe (.JPG)</a>
+                                <a href="assets/img/web-skj-1.png" download class="btn-download btn-success">📥 Unduh Dasbor (.PNG)</a>
+                                <a href="assets/docs/kode-skj-1.txt" download class="btn-download btn-warning">💻 Unduh Kode ESP32 (.TXT)</a>
                             </div>
                         </div>
                     </div>
@@ -174,20 +166,18 @@
 
                         <div id="bukti-umum-3" class="bukti-panel">
                             <p class="bukti-desc">
-                                <strong>Rincian Capaian:</strong><br>
+                                <strong>Rincian Isi Bukti:</strong><br>
                                 • Pengujian koneksi sensor ultrasonik, jaringan kabel <em>jumper</em>, resistor pembagi/pengaman, dan modul mikrokontroler pada <em>breadboard</em>.<br>
                                 • Identifikasi serta perbaikan kesalahan kabel, kontak, atau konfigurasi pin selama tahap <em>trial and error</em>.
                             </p>
 
                             <div class="bukti-preview-single">
                                 <p class="bukti-caption">Pratinjau Trial &amp; Error Rangkaian Smart Trash Bin:</p>
-                                <img src="assets/img/skj-2.jpg" alt="Trial and Error Rangkaian Smart Trash Bin pada Breadboard dan Mikrokontroler" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=skj-2.jpg+Belum+Tersedia'">
+                                <img src="assets/img/skj-2.jpg" alt="Trial and Error Rangkaian Smart Trash Bin pada Breadboard dan Mikrokontroler" class="bukti-img" onerror="this.alt='Gambar skj-2.jpg belum tersedia'; this.style.display='none';">
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/skj-2.jpg" download class="btn-download btn-primary">
-                                    📥 Unduh Foto Trial &amp; Error (.JPG)
-                                </a>
+                                <a href="assets/img/skj-2.jpg" download class="btn-download btn-primary">📥 Unduh Foto (.JPG)</a>
                             </div>
                         </div>
                     </div>
@@ -204,20 +194,18 @@
 
                         <div id="bukti-umum-4" class="bukti-panel">
                             <p class="bukti-desc">
-                                <strong>Rincian Capaian:</strong><br>
+                                <strong>Rincian Isi Bukti:</strong><br>
                                 • Perakitan dan pengujian awal PCB pertama yang terhubung dengan modul mikrokontroler, layar LCD karakter, dan sensor.<br>
                                 • Verifikasi keluaran pembacaan (seperti suhu &amp; kelembapan pada layar) serta pengujian kode program di editor.
                             </p>
 
                             <div class="bukti-preview-single">
                                 <p class="bukti-caption">Pratinjau PCB Pertama &amp; Pengujian Sistem:</p>
-                                <img src="assets/img/gem-1.jpg" alt="Pembuatan PCB Pertama dan Pengujian Sistem dengan Mikrokontroler dan LCD" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=gem-1.jpg+Belum+Tersedia'">
+                                <img src="assets/img/gem-1.jpg" alt="Pembuatan PCB Pertama dan Pengujian Sistem dengan Mikrokontroler dan LCD" class="bukti-img" onerror="this.alt='Gambar gem-1.jpg belum tersedia'; this.style.display='none';">
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/gem-1.jpg" download class="btn-download btn-primary">
-                                    📥 Unduh Foto PCB Pertama (.JPG)
-                                </a>
+                                <a href="assets/img/gem-1.jpg" download class="btn-download btn-primary">📥 Unduh Foto (.JPG)</a>
                             </div>
                         </div>
                     </div>
@@ -234,29 +222,116 @@
 
                         <div id="bukti-umum-5" class="bukti-panel">
                             <p class="bukti-desc">
-                                <strong>Rincian Capaian:</strong><br>
+                                <strong>Rincian Isi Bukti:</strong><br>
                                 • Pemasangan komponen resistor, kapasitor elektrolit, transistor, terminal daya, dan LED pada papan PCB <em>flip-flop</em> sederhana.<br>
                                 • Pengujian catu daya dan pengamatan nyala/peralihan indikator LED saat rangkaian/sistem berjalan.
                             </p>
 
                             <div class="bukti-preview-grid">
                                 <div>
-                                    <p class="bukti-caption">1. Perakitan PCB Flip-Flop Sederhana</p>
-                                    <img src="assets/img/rl-1.jpeg" alt="Papan PCB Flip-Flop Sederhana dengan Komponen Resistor, Kapasitor, Transistor, dan LED" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=rl-1.jpg+Belum+Tersedia'">
+                                    <p class="bukti-caption">1. Perakitan PCB Flip-Flop</p>
+                                    <img src="assets/img/rl-1.jpeg" alt="Papan PCB Flip-Flop Sederhana dengan Komponen Resistor, Kapasitor, Transistor, dan LED" class="bukti-img" onerror="this.alt='Gambar rl-1.jpg belum tersedia'; this.style.display='none';">
                                 </div>
                                 <div>
                                     <p class="bukti-caption">2. Saat Sistem Berjalan</p>
-                                    <img src="assets/img/rl2.jpeg" alt="Rangkaian PCB Flip-Flop Saat Sistem Berjalan dengan Indikator LED Menyala" class="bukti-img" onerror="this.src='https://via.placeholder.com/600x350?text=rl2.jpg+Belum+Tersedia'">
+                                    <img src="assets/img/rl2.jpeg" alt="Rangkaian PCB Flip-Flop Saat Sistem Berjalan dengan Indikator LED Menyala" class="bukti-img" onerror="this.alt='Gambar rl2.jpg belum tersedia'; this.style.display='none';">
                                 </div>
                             </div>
 
                             <div class="bukti-actions">
-                                <a href="assets/img/rl-1.jpeg" download class="btn-download btn-primary">
-                                    📥 Unduh PCB Flip-Flop (.JPEG)
-                                </a>
-                                <a href="assets/img/rl2.jpeg" download class="btn-download btn-success">
-                                    📥 Unduh Saat Berjalan (.JPEG)
-                                </a>
+                                <a href="assets/img/rl-1.jpeg" download class="btn-download btn-primary">📥 Unduh PCB (.JPG)</a>
+                                <a href="assets/img/rl2.jpeg" download class="btn-download btn-success">📥 Unduh Saat Berjalan (.JPG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 6 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 6: Skema Rangkaian PCB Flip-Flop</h3>
+                        <p>Dokumentasi diagram skematik rangkaian <em>flip-flop</em> untuk papan PCB, mencakup jalur catu daya, komponen aktif/pasif, indikator LED, serta titik konektor.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-6" onclick="toggleBukti('bukti-umum-6', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Skema</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-6" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Pemetaan jalur catu daya <code>+9V</code>, sakelar <code>SW1</code>, resistor (<code>R1</code>–<code>R7</code>), dioda/LED (<code>D1</code>–<code>D4</code>), kapasitor <code>10uF</code> (<code>C1</code>–<code>C3</code>), dan transistor <code>BC547</code> (<code>Q1</code>–<code>Q3</code>).<br>
+                                • Penentuan konektor antarmuka (<code>J1</code>–<code>J3</code>) dan jalur <em>ground</em> sebagai acuan tata letak PCB.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Skema Rangkaian PCB Flip-Flop:</p>
+                                <img src="assets/img/skema-rl-1.png" alt="Skema Rangkaian PCB Flip-Flop dengan Transistor BC547, Kapasitor 10uF, Resistor, dan LED" class="bukti-img" onerror="this.alt='Gambar skema-rl-1.png belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/skema-rl-1.png" download class="btn-download btn-primary">📥 Unduh Skema (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 7 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 7: Skema Rangkaian Smart Trash Bin</h3>
+                        <p>Dokumentasi diagram skematik pengkabelan sistem <em>Smart Trash Bin</em> berbasis <code>ESP32-WROOM-32</code> beserta modul sensor, tampilan, tombol, dan jalur daya.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-7" onclick="toggleBukti('bukti-umum-7', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Skema</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-7" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Pemetaan pin mikrokontroler <code>ESP32-WROOM-32</code> (<code>ESP1</code>) terhadap sensor <code>SONAR 1</code>, <code>SONAR 2</code>, layar <code>OLED</code>, <code>BUZZER</code>, serta tombol <code>BTN1</code>–<code>BTN3</code> dan resistor <code>10k</code> (<code>R1</code>–<code>R3</code>).<br>
+                                • Pengaturan koneksi catu daya dan keluaran (<code>IN+-</code>, <code>OUT+-</code>, <code>OUT 1</code>, <code>OUT 2</code>) serta terminal <code>SD</code>.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Skema Rangkaian Smart Trash Bin:</p>
+                                <img src="assets/img/skema-skj-1.png" alt="Skema Rangkaian Smart Trash Bin dengan ESP32-WROOM-32, Sonar 1 dan 2, OLED, Buzzer, dan Tombol" class="bukti-img" onerror="this.alt='Gambar skema-skj-1.png belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/skema-skj-1.png" download class="btn-download btn-primary">📥 Unduh Skema (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 8 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 8: Tata Letak PCB Smart Trash Bin (Sisi Atas &amp; Bawah)</h3>
+                        <p>Dokumentasi perancangan tata letak papan PCB sistem <em>Smart Trash Bin</em> mencakup posisi komponen/header di sisi atas serta jalur tembaga dan titik <em>pad</em> di sisi bawah.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-8" onclick="toggleBukti('bukti-umum-8', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Tata Letak PCB (2 Foto)</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-8" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Penempatan modul <code>ESP32 DEV4</code> (<code>ESP1</code>), konektor <code>SONAR 1</code> &amp; <code>SONAR 2</code>, header <code>OLED</code>, <code>BUZZER</code>, tombol <code>BTN1</code>–<code>BTN3</code>, resistor <code>10K</code> (<code>R1</code>–<code>R3</code>), terminal daya/keluaran (<code>IN+-</code>, <code>OUT+-</code>, <code>OUT 1</code>, <code>OUT 2</code>), serta blok <code>SD</code> pada sisi atas.<br>
+                                • Penarikan jalur koneksi tembaga dan titik <em>pad</em> penyolderan pada sisi bawah papan PCB.
+                            </p>
+
+                            <div class="bukti-preview-grid">
+                                <div>
+                                    <p class="bukti-caption">1. Tata Letak Komponen Sisi Atas</p>
+                                    <img src="assets/img/pcb-atas.png" alt="Tata Letak Komponen Sisi Atas PCB Smart Trash Bin dengan ESP32 DEV4, Sonar, OLED, Buzzer, dan Tombol" class="bukti-img" onerror="this.alt='Gambar pcb-atas.png belum tersedia'; this.style.display='none';">
+                                </div>
+                                <div>
+                                    <p class="bukti-caption">2. Jalur Tembaga &amp; Pad Sisi Bawah</p>
+                                    <img src="assets/img/pcb-bawah.png" alt="Jalur Tembaga dan Titik Pad Sisi Bawah PCB Smart Trash Bin" class="bukti-img" onerror="this.alt='Gambar pcb-bawah.png belum tersedia'; this.style.display='none';">
+                                </div>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/pcb-atas.png" download class="btn-download btn-primary">📥 Unduh PCB Atas (.PNG)</a>
+                                <a href="assets/img/pcb-bawah.png" download class="btn-download btn-success">📥 Unduh PCB Bawah (.PNG)</a>
                             </div>
                         </div>
                     </div>
