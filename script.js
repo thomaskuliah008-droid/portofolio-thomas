@@ -177,3 +177,57 @@ function toggleBukti(id, btn) {
         }, 420);
     }
 }
+
+// 5. Lightbox Zoom Layar Penuh untuk Semua Gambar (.bukti-img)
+document.addEventListener("DOMContentLoaded", () => {
+    const lightbox = document.createElement("div");
+    lightbox.className = "img-lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.innerHTML = `
+        <button type="button" class="img-lightbox-close" aria-label="Tutup">&times;</button>
+        <img src="" alt="" class="img-lightbox-content">
+        <div class="img-lightbox-caption"></div>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImg = lightbox.querySelector(".img-lightbox-content");
+    const lightboxCaption = lightbox.querySelector(".img-lightbox-caption");
+    const closeBtn = lightbox.querySelector(".img-lightbox-close");
+
+    function openLightbox(img) {
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || "";
+        lightboxCaption.textContent = img.alt || "";
+        lightbox.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        document.body.style.overflow = "";
+    }
+
+    // Pasang klik kiri pada semua gambar .bukti-img
+    document.querySelectorAll(".bukti-img").forEach(img => {
+        img.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (img.style.display === "none") return;
+            openLightbox(img);
+        });
+    });
+
+    // Tutup saat klik latar belakang gelap atau tombol silang
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox || e.target === closeBtn) {
+            closeLightbox();
+        }
+    });
+
+    // Tutup dengan tombol Esc
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+            closeLightbox();
+        }
+    });
+});
