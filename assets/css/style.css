@@ -953,3 +953,62 @@ body {
         height: 86px;
     }
 }
+
+/* ================= SHIROKO & RAANA NONGOL DI ATAS TEKS ================= */
+.hero-sub-header {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.hero-sub-peek-row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 28px;
+    transform: translateY(-76%);
+    pointer-events: none;
+    user-select: none;
+}
+
+.hero-sub-peek {
+    width: 112px;
+    height: 106px;
+    object-fit: cover;
+    object-position: 50% 10%;
+    border-radius: 14px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.hero-sub-peek-left {
+    transform: rotate(-3deg);
+}
+
+.hero-sub-peek-right {
+    transform: rotate(3deg);
+}
+
+.hero-sub-header .welcome-sub,
+.hero-sub-header .welcome-desc {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .hero-sub-peek-row {
+        padding: 0 8px;
+        transform: translateY(-72%);
+    }
+
+    .hero-sub-peek {
+        width: 84px;
+        height: 86px;
+    }
+}
