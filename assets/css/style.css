@@ -4,7 +4,6 @@
    ========================================================== */
 
 :root {
-    /* Mode Redup Terang (Soft Warm Grey) */
     --bg-main: #f8f9fc;
     --bg-navbar: rgba(248, 249, 252, 0.88);
     --bg-card: #ffffff;
@@ -21,7 +20,6 @@
 }
 
 body.dark-dim {
-    /* Mode Redup Gelap (Soft Dim Dark - Nyaman di Mata) */
     --bg-main: #121316;
     --bg-navbar: rgba(18, 19, 22, 0.88);
     --bg-card: #1a1c23;
@@ -49,15 +47,13 @@ body {
     color: var(--text-primary);
     transition: background-color 0.4s ease, color 0.4s ease;
     overflow-x: hidden;
-    
-    /* Aksen Gradien Halus Latar Belakang ala Gemini AI */
-    background-image: 
+    background-image:
         radial-gradient(circle at 10% 15%, rgba(66, 133, 244, 0.04) 0%, transparent 45%),
         radial-gradient(circle at 90% 85%, rgba(155, 114, 203, 0.04) 0%, transparent 45%);
     background-attachment: fixed;
 }
 
-/* ================= TOP NAVBAR (KANAN ATAS) ================= */
+/* ================= TOP NAVBAR ================= */
 .top-navbar {
     position: sticky;
     top: 0;
@@ -118,7 +114,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Daftar Menu di Kanan */
 .nav-menu-right {
     display: flex;
     align-items: center;
@@ -149,7 +144,6 @@ body {
     color: var(--text-primary);
 }
 
-/* Animasi Underline Berwarna Bergradasi */
 .top-nav-link::after {
     content: "";
     position: absolute;
@@ -167,7 +161,7 @@ body {
     width: 100%;
 }
 
-/* ================= DROPDOWN & NESTED SUB-MENU ================= */
+/* ================= DROPDOWN ================= */
 .nav-dropdown {
     position: relative;
     height: 100%;
@@ -225,7 +219,6 @@ body {
     font-weight: 600;
 }
 
-/* Sub-Menu ke Samping (Biodata Umum -> Kontak) */
 .dropdown-submenu {
     position: relative;
     display: block;
@@ -258,7 +251,6 @@ body {
     z-index: 1010;
 }
 
-/* Jembatan transparan agar menu tidak tertutup saat kursor digeser ke kanan */
 .submenu-panel::before {
     content: "";
     position: absolute;
@@ -275,7 +267,6 @@ body {
     transform: translateX(0);
 }
 
-/* Tombol Ganti Tema */
 .theme-toggle-btn {
     background-color: var(--bg-hover);
     border: 1px solid var(--border-subtle);
@@ -340,7 +331,17 @@ body {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-.welcome-hero { margin-top: 10px; margin-bottom: 45px; }
+.welcome-hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+    margin-bottom: 45px;
+}
+
+.welcome-hero > * {
+    position: relative;
+    z-index: 2;
+}
 
 .gradient-text {
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -371,7 +372,8 @@ body {
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-soft);
     line-height: 1.7;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: box-shadow 0.25s ease;
+    will-change: transform;
 }
 
 .soft-card:hover {
@@ -403,7 +405,7 @@ body {
     margin: 12px 0;
 }
 
-/* Styling Foto Biodata & Profil */
+/* ================= PROFIL & BIODATA ================= */
 .centered-hero { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .profile-photo-wrapper { margin-top: 32px; display: flex; justify-content: center; }
 .profile-photo {
@@ -440,7 +442,305 @@ body {
 }
 .biodata-stacked-photo:hover { transform: scale(1.03); }
 
-/* Responsif Layar HP */
+/* ================= AKSEN KARTU CAPAIAN ================= */
+.soft-card.modul-card-accent {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+        linear-gradient(135deg, #4285f4, #9b72cb, #d96570) border-box;
+    box-shadow: 0 10px 28px rgba(66, 133, 244, 0.08);
+}
+
+.soft-card.modul-card-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(66, 133, 244, 0.06), rgba(155, 114, 203, 0.06), rgba(217, 101, 112, 0.06));
+    pointer-events: none;
+}
+
+.soft-card.modul-card-accent > * {
+    position: relative;
+    z-index: 1;
+}
+
+.soft-card.modul-card-accent h3 {
+    background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ================= GRID 2 KOLOM & LACI BUKTI ================= */
+.cards-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.cards-grid-2 .soft-card.is-expanded {
+    grid-column: 1 / -1;
+}
+
+.bukti-toggle-btn {
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+    background: transparent;
+    color: inherit;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 14px;
+}
+
+.bukti-toggle-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+.bukti-toggle-btn .arrow {
+    font-size: 11px;
+    display: inline-block;
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bukti-toggle-btn[aria-expanded="true"] .arrow {
+    transform: rotate(180deg);
+}
+
+/* Tahap 2: buka laci setelah kartu tiba di titiknya */
+.bukti-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    padding: 0 18px;
+    border-radius: 16px;
+    background-color: var(--bg-hover);
+    border: 1px solid transparent;
+    overflow: hidden;
+    transform: translateY(-3px);
+    transition:
+        grid-template-rows 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.42s ease,
+        margin-top 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.58s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.42s ease;
+}
+
+.bukti-panel-inner {
+    overflow: hidden;
+}
+
+.bukti-panel.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 16px;
+    padding: 18px;
+    border-color: var(--border-subtle);
+    transform: translateY(0);
+}
+
+/* Tahap 3: munculkan teks, gambar & tombol secara halus dan berurutan */
+.bukti-panel .bukti-desc,
+.bukti-panel .bukti-preview-grid > div,
+.bukti-panel .bukti-preview-stack > div,
+.bukti-panel .bukti-preview-single,
+.bukti-panel .bukti-actions {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+        opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--stagger-delay, 0ms)),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) calc(0.14s + var(--stagger-delay, 0ms));
+}
+
+.bukti-panel.is-open .bukti-desc,
+.bukti-panel.is-open .bukti-preview-grid > div,
+.bukti-panel.is-open .bukti-preview-stack > div,
+.bukti-panel.is-open .bukti-preview-single,
+.bukti-panel.is-open .bukti-actions {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Saat ditutup, isi memudar lebih cepat dan tenang sebelum laci menutup */
+.bukti-panel:not(.is-open) .bukti-desc,
+.bukti-panel:not(.is-open) .bukti-preview-grid > div,
+.bukti-panel:not(.is-open) .bukti-preview-stack > div,
+.bukti-panel:not(.is-open) .bukti-preview-single,
+.bukti-panel:not(.is-open) .bukti-actions {
+    transition:
+        opacity 0.28s ease,
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bukti-desc {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+.bukti-preview-grid {
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    text-align: center;
+    background: var(--bg-card);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+}
+
+.bukti-preview-stack {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+    background: var(--bg-card);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+}
+
+.bukti-preview-single {
+    margin-bottom: 16px;
+    text-align: center;
+    background: var(--bg-card);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+}
+
+.bukti-caption {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.bukti-img {
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bukti-img:hover {
+    transform: scale(1.015);
+}
+
+.bukti-preview-grid .bukti-img {
+    width: 100%;
+}
+
+.bukti-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-download {
+    padding: 8px 16px;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-download:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn-primary { background: var(--accent); }
+.btn-danger { background: #d93025; }
+.btn-warning { background: #e37400; }
+.btn-success { background: #1e8e3e; }
+
+.video-placeholder {
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--bg-hover);
+    border: 1px dashed var(--border-subtle);
+}
+
+.video-icon { font-size: 1.5rem; margin-bottom: 6px; }
+.video-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+.video-url { font-size: 0.8rem; color: var(--text-secondary); word-break: break-all; }
+
+/* ================= ANIMASI LATAR HERO (DOTS) ================= */
+.hero-motion-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.motion-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.22;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.motion-dot.dot-1 {
+    width: 7px;
+    height: 7px;
+    top: 18%;
+    left: 16%;
+    animation: driftDot1 9s ease-in-out infinite;
+}
+
+.motion-dot.dot-2 {
+    width: 5px;
+    height: 5px;
+    top: 34%;
+    right: 18%;
+    background: #9b72cb;
+    animation: driftDot2 11s ease-in-out infinite;
+}
+
+.motion-dot.dot-3 {
+    width: 8px;
+    height: 8px;
+    bottom: 22%;
+    left: 22%;
+    background: #d96570;
+    animation: driftDot1 13s ease-in-out infinite;
+}
+
+@keyframes driftDot1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(14px, -18px); }
+}
+
+@keyframes driftDot2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-16px, 14px); }
+}
+
+/* ================= RESPONSIF ================= */
 @media (max-width: 900px) {
     .top-navbar {
         padding: 12px 18px;
@@ -470,34 +770,8 @@ body {
     .gradient-text { font-size: 2.2rem; }
 }
 
-/* Aksen warna & gradasi senada .gradient-text untuk kartu capaian */
-.soft-card.modul-card-accent {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid transparent;
-    background:
-        linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
-        linear-gradient(135deg, #4285f4, #9b72cb, #d96570) border-box;
-    box-shadow: 0 10px 28px rgba(66, 133, 244, 0.08);
-}
-
-.soft-card.modul-card-accent::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(66, 133, 244, 0.06), rgba(155, 114, 203, 0.06), rgba(217, 101, 112, 0.06));
-    pointer-events: none;
-}
-
-.soft-card.modul-card-accent > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Opsional: jika ingin judul modulnya juga memakai gradasi teks */
-.soft-card.modul-card-accent h3 {
-    background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+@media (max-width: 768px) {
+    .cards-grid-2 {
+        grid-template-columns: 1fr;
+    }
 }

@@ -26,22 +26,154 @@ document.addEventListener("DOMContentLoaded", () => {
             link.classList.add("active");
             const parentDropdown = link.closest(".nav-dropdown");
             if (parentDropdown) {
-                parentDropdown.querySelector(".top-nav-link").classList.add("active");
+                const trigger = parentDropdown.querySelector(".top-nav-link");
+                if (trigger) trigger.classList.add("active");
             }
         }
     });
+
+    // 3. Siapkan Wrapper Animasi & Stagger Delay Santai di Setiap .bukti-panel
+    document.querySelectorAll(".bukti-panel").forEach(panel => {
+        if (!panel.querySelector(".bukti-panel-inner")) {
+            const inner = document.createElement("div");
+            inner.className = "bukti-panel-inner";
+            while (panel.firstChild) {
+                inner.appendChild(panel.firstChild);
+            }
+            panel.appendChild(inner);
+        }
+
+        const inner = panel.querySelector(".bukti-panel-inner");
+        const staggerTargets = inner.querySelectorAll(
+            ".bukti-desc, .bukti-preview-grid > div, .bukti-preview-stack > div, .bukti-preview-single, .bukti-actions"
+        );
+        staggerTargets.forEach((el, idx) => {
+            el.style.setProperty("--stagger-delay", `${Math.min(idx * 105, 420)}ms`);
+        });
+    });
 });
 
-// 3. Fungsi Laci Bukti Modul (Capaian RPS)
-function toggleBukti(panelId, btnElement) {
-    const panel = document.getElementById(panelId);
+// Helper FLIP: animasikan perpindahan posisi & lebar kartu dengan tempo lebih lembut
+function animateGridLayout(grid, mutateCallback, onSettled) {
+    if (!grid) {
+        mutateCallback();
+        if (onSettled) onSettled();
+        return;
+    }
+
+    const cards = Array.from(grid.querySelectorAll(".soft-card"));
+    const firstRects = new Map();
+
+    // FIRST
+    cards.forEach(card => {
+        firstRects.set(card, card.getBoundingClientRect());
+    });
+
+    // LAST
+    mutateCallback();
+
+    const lastRects = new Map();
+    cards.forEach(card => {
+        lastRects.set(card, card.getBoundingClientRect());
+    });
+
+    // INVERT
+    cards.forEach(card => {
+        const first = firstRects.get(card);
+        const last = lastRects.get(card);
+        if (!first || !last) return;
+
+        const dx = first.left - last.left;
+        const dy = first.top - last.top;
+        const sx = last.width > 0 ? first.width / last.width : 1;
+
+        card.style.transition = "none";
+        card.style.transformOrigin = "top left";
+        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scaleX(${sx})`;
+    });
+
+    void grid.offsetHeight;
+
+    // PLAY
+    requestAnimationFrame(() => {
+        cards.forEach(card => {
+            card.style.transition = "transform 0.72s cubic-bezier(0.16, 1, 0.3, 1)";
+            card.style.transform = "translate3d(0, 0, 0) scaleX(1)";
+        });
+
+        let finished = false;
+        const done = () => {
+            if (finished) return;
+            finished = true;
+            cards.forEach(card => {
+                card.style.transition = "";
+                card.style.transform = "";
+                card.style.transformOrigin = "";
+            });
+            if (onSettled) onSettled();
+        };
+
+        const targetCard = cards[0];
+        if (targetCard) {
+            const onEnd = (e) => {
+                if (e.propertyName === "transform") {
+                    targetCard.removeEventListener("transitionend", onEnd);
+                    done();
+                }
+            };
+            targetCard.addEventListener("transitionend", onEnd);
+        }
+
+        setTimeout(done, 780);
+    });
+}
+
+// 4. Fungsi Laci Bukti Modul (Urutan Halus: Geser ke Titik -> Buka Laci -> Munculkan Isi)
+function toggleBukti(id, btn) {
+    const panel = document.getElementById(id);
     if (!panel) return;
 
-    const isHidden = panel.style.display === "none" || panel.style.display === "";
-    panel.style.display = isHidden ? "block" : "none";
+    const card = btn.closest(".soft-card");
+    const grid = card ? card.closest(".cards-grid-2") : null;
+    const willOpen = !panel.classList.contains("is-open");
 
-    const arrow = btnElement.querySelector(".arrow");
-    if (arrow) {
-        arrow.textContent = isHidden ? "▲" : "▼";
+    if (panel.dataset.animating === "true") return;
+    panel.dataset.animating = "true";
+
+    btn.setAttribute("aria-expanded", String(willOpen));
+
+    if (willOpen) {
+        // Tahap 1: kartu meluncur halus ke titik barunya
+        animateGridLayout(
+            grid,
+            () => {
+                if (card) card.classList.add("is-expanded");
+            },
+            () => {
+                // Jeda napas singkat sebelum laci mulai terbuka
+                setTimeout(() => {
+                    // Tahap 2 & 3: laci membuka pelan lalu isi/gambar muncul berurutan
+                    panel.classList.add("is-open");
+                    setTimeout(() => {
+                        panel.dataset.animating = "false";
+                    }, 950);
+                }, 90);
+            }
+        );
+    } else {
+        // Saat menutup: tutup laci & sembunyikan isi dengan halus dulu, lalu kartu kembali ke titik semula
+        panel.classList.remove("is-open");
+
+        setTimeout(() => {
+            animateGridLayout(
+                grid,
+                () => {
+                    if (card) card.classList.remove("is-expanded");
+                },
+                () => {
+                    panel.dataset.animating = "false";
+                }
+            );
+        }, 420);
     }
 }
