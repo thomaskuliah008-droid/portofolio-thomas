@@ -999,6 +999,8 @@ body {
 .hero-sub-header .welcome-desc {
     position: relative;
     z-index: 2;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 @media (max-width: 600px) {
