@@ -84,9 +84,14 @@
 
         <div class="content-wrapper">
             <section class="page-view active">
-                <div class="page-header">
-                    <h2>📚 Capaian Umum (RPS &amp; Catatan Perkuliahan)</h2>
-                    <p>Rincian capaian mata kuliah umum, praktikum umum, serta dokumentasi pembelajaran.</p>
+                <div class="page-header page-header-with-char">
+                    <div class="page-header-text">
+                        <h2>📚 Capaian Umum (RPS &amp; Catatan Perkuliahan)</h2>
+                        <p>Rincian capaian mata kuliah umum, praktikum umum, serta dokumentasi pembelajaran.</p>
+                    </div>
+                    <div class="page-header-char" aria-hidden="true">
+                        <img src="assets/img/Shiina Taki.png" alt="Shiina Taki" class="header-char-peek">
+                    </div>
                 </div>
 
                 <div class="cards-grid-2">
@@ -332,6 +337,60 @@
                             <div class="bukti-actions">
                                 <a href="assets/img/pcb-atas.png" download class="btn-download btn-primary">📥 Unduh PCB Atas (.PNG)</a>
                                 <a href="assets/img/pcb-bawah.png" download class="btn-download btn-success">📥 Unduh PCB Bawah (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 9 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 9: Desain Rangkaian Flip-Flop Sederhana</h3>
+                        <p>Dokumentasi desain/kemasan fisik rangkaian flip-flop sederhana sebagai pelengkap proyek elektronika dasar.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-9" onclick="toggleBukti('bukti-umum-9', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Gambar</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-9" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Desain fisik rangkaian flip-flop sederhana (<code>kotak-rl.jpg</code>).
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Desain Rangkaian Flip-Flop Sederhana:</p>
+                                <img src="assets/img/kotak-rl.jpg" alt="Desain Rangkaian Flip-Flop Sederhana" class="bukti-img" onerror="this.alt='Gambar kotak-rl.jpg belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/kotak-rl.jpg" download class="btn-download btn-primary">📥 Unduh Gambar (.JPG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN UMUM 10 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 10: Video Rangkaian Flip-Flop Menyala</h3>
+                        <p>Rekaman saat rangkaian flip-flop di <em>breadboard</em> dinyalakan dan indikator LED menyala/berkedip.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-umum-10" onclick="toggleBukti('bukti-umum-10', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Video</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-umum-10" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Video demonstrasi (<code>vid-rl.mp4</code>) memperlihatkan rangkaian LED di <em>breadboard</em> saat aktif dinyalakan.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Video Rangkaian Flip-Flop:</p>
+                                <video src="assets/video/vid-rl.mp4" controls muted preload="metadata" style="width: 100%; border-radius: 12px; display: block;"></video>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/video/vid-rl.mp4" download class="btn-download btn-primary">📥 Unduh Video (.MP4)</a>
                             </div>
                         </div>
                     </div>

@@ -1071,3 +1071,46 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+.page-header-with-char {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-header-char {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    margin-right: 12px;
+}
+
+.header-char-peek {
+    width: 178px;
+    height: 122px;
+    object-fit: cover;
+    object-position: 50% 10%;
+    border-radius: 18px 18px 6px 6px;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.16));
+}
+
+@media (max-width: 768px) {
+    .page-header-with-char {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-char-peek {
+        width: 104px;
+        height: 92px;
+    }
+}
