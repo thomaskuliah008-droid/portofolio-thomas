@@ -1114,3 +1114,13 @@ body {
         height: 92px;
     }
 }
+
+.header-char-peek {
+    transition: transform 0.25s ease, filter 0.25s ease;
+    cursor: zoom-in;
+}
+
+.page-header-char:hover .header-char-peek {
+    transform: scale(1.12);
+    transform-origin: 50% 15%;
+}

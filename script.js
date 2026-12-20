@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Klik kiri pada gambar yang mendukung lightbox
-    const zoomableSelector = ".bukti-img, .pengalaman-portrait-img, .biodata-stacked-photo";
+    const zoomableSelector = ".bukti-img, .pengalaman-portrait-img, .biodata-stacked-photo, .header-char-peek";
     document.querySelectorAll(zoomableSelector).forEach(img => {
         img.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -317,4 +317,14 @@ document.addEventListener("DOMContentLoaded", () => {
             closeLightbox();
         }
     });
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        const img = e.target.closest('.header-char-peek');
+        if (img) {
+            e.preventDefault();
+            img.click();
+        }
+    }
 });
