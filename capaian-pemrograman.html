@@ -120,7 +120,7 @@
 
                             <div class="bukti-actions">
                                 <a href="assets/img/rangkaian-esp32.png" download class="btn-download btn-primary">📥 Unduh Skema (.PNG)</a>
-                                <a href="assets/docs/kode-esp-1.txt" download class="btn-download btn-danger">📄 Unduh Laporan (.TXT)</a>
+                                <a href="assets/docs/kode-esp-1.txt" download class="btn-download btn-danger">📄 Unduh Kodingan (.TXT)</a>
                             </div>
                         </div>
                     </div>
@@ -357,6 +357,130 @@
 
                             <div class="bukti-actions">
                                 <a href="assets/img/bukti-coding.png" download class="btn-download btn-primary">📥 Unduh Bukti (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 9 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 9: Kendali &amp; Penerimaan Servo via MIT App Inventor &amp; MQTT WebSocket</h3>
+                        <p>Perancangan aplikasi mobile (<code>kirim008</code>) pada MIT App Inventor sebagai pengirim perintah ke MQTT WebSocket Client serta penerima pesan untuk menggerakkan servo.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-9" onclick="toggleBukti('bukti-modul-9', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Desain &amp; Blok Servo</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-9" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Antarmuka <code>kirim008</code> dengan indikator status koneksi, input teks (<code>TextBox1</code>), tombol kirim (<code>KIRIMIN</code>), preset sudut servo (<code>90</code> dan <code>180</code>), serta label umpan balik (<code>MASUKAN</code>).<br>
+                                • Logika blok <code>UrsAI2MQTT1</code> untuk koneksi/subscribe topik <code>tem008</code>, publish sudut ke topik <code>tem008servo</code>, dan menerima pesan masuk pada <code>PublishedReceived</code>.
+                            </p>
+
+                            <div class="bukti-preview-stack">
+                                <div>
+                                    <p class="bukti-caption">Pratinjau Desain Antarmuka (MIT App Inventor):</p>
+                                    <img src="assets/img/mit-servo.png" alt="Preview Desain Aplikasi Servo MIT App Inventor" class="bukti-img" onerror="this.alt='Gambar mit-servo.jpg belum tersedia'; this.style.display='none';">
+                                </div>
+                                <div>
+                                    <p class="bukti-caption">Pratinjau Logika Blok MQTT Servo (Blocks):</p>
+                                    <img src="assets/img/blocks-servo.png" alt="Preview Logika Blok MQTT Servo MIT App Inventor" class="bukti-img" onerror="this.alt='Gambar blocks-servo.png belum tersedia'; this.style.display='none';">
+                                </div>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/mit-servo.png" download class="btn-download btn-primary">📥 Unduh Desain UI (.PNG)</a>
+                                <a href="assets/img/blocks-servo.png" download class="btn-download btn-success">🧩 Unduh Diagram Blok (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 10 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 10: Uji Coba &amp; Pembelajaran Sistem RIS-PACS (USG Samsung)</h3>
+                        <p>Dokumentasi praktik dan pembelajaran alur kerja sistem RIS-PACS pada mata kuliah SKJ menggunakan perangkat USG Samsung.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-10" onclick="toggleBukti('bukti-modul-10', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Video USG</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-10" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Rekaman demonstrasi (<code>vid-usg.mp4</code>) navigasi menu, penelusuran <em>worklist</em>/data pasien, serta pemilihan mode pencitraan pada USG Samsung.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Video Uji Coba RIS-PACS (USG Samsung):</p>
+                                <video src="assets/video/vid-usg.mp4" controls preload="metadata" style="width: 100%; border-radius: 12px; display: block;"></video>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/video/vid-usg.mp4" download class="btn-download btn-primary">📥 Unduh Video (.MP4)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 11 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 11: Uji Coba Split Data Pesan MQTT WebSocket</h3>
+                        <p>Pengujian pemecahan (*split*) payload pesan yang diterima melalui MQTT WebSocket Client pada MIT App Inventor untuk dipisahkan ke beberapa label tampilan.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-11" onclick="toggleBukti('bukti-modul-11', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Desain &amp; Blok Split Data</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-11" class="bukti-panel">
+                            <p class="bukti-desc">
+                                • Antarmuka proyek <code>probd00826</code> dengan tombol <code>KONEKIN</code> / <code>DISKONEK</code>, indikator <code>STATUS</code>, serta dua label <code>PESAN MASUK</code> (<code>Label2</code> dan <code>Label3</code>).<br>
+                                • Logika blok <code>UrsAI2MQTT1</code> (subscribe topik <code>tem008servo</code>) yang memecah <code>Message</code> pada <code>PublishedReceived</code> ke variabel lokal <code>data</code> lalu menampilkan bagian ke-1 dan ke-2 ke <code>Label2</code> serta <code>Label3</code>.
+                            </p>
+
+                            <div class="bukti-preview-stack">
+                                <div>
+                                    <p class="bukti-caption">Pratinjau Desain Antarmuka (MIT App Inventor):</p>
+                                    <img src="assets/img/uji-split.png" alt="Preview Desain Aplikasi Uji Coba Split Data MIT App Inventor" class="bukti-img" onerror="this.alt='Gambar uji-split.jpg belum tersedia'; this.style.display='none';">
+                                </div>
+                                <div>
+                                    <p class="bukti-caption">Pratinjau Logika Blok Split Data (Blocks):</p>
+                                    <img src="assets/img/blocks-split.png" alt="Preview Logika Blok Split Data MQTT MIT App Inventor" class="bukti-img" onerror="this.alt='Gambar blocks-split.png belum tersedia'; this.style.display='none';">
+                                </div>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/uji-split.png" download class="btn-download btn-primary">📥 Unduh Desain UI (.JPG)</a>
+                                <a href="assets/img/blocks-split.png" download class="btn-download btn-success">🧩 Unduh Diagram Blok (.PNG)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 12 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 12: Uji Coba Teks Blink pada LCD I2C (Tinkercad)</h3>
+                        <p>Simulasi dan kode uji coba menampilkan teks <code>hello world</code> secara berkedip (<em>blink</em>) bergantian antarbaris pada LCD I2C menggunakan Arduino Uno di Tinkercad.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-12" onclick="toggleBukti('bukti-modul-12', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Unduh Rangkaian &amp; Kode LCD</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-12" class="bukti-panel">
+                            <p class="bukti-desc">
+                                • Rangkaian Arduino Uno R3 dengan LCD I2C (alamat <code>32 (0x20)</code>, jalur <code>SDA</code>/<code>SCL</code> ke <code>A4</code>/<code>A5</code>) dan pemrograman blok Tinkercad
+                                • Kode C++ berbasis <code>Adafruit_LiquidCrystal.h</code> (<code>lcd_1.begin(16, 2)</code>) yang menampilkan <code>hello world</code> di baris 0 dan baris 1 dengan jeda <code>delay(1000)</code> serta <code>clear()</code>[cite: 14, 15]
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Simulasi &amp; Blok Tinkercad:</p>
+                                <img src="assets/img/arduino-lcd.png" alt="Simulasi LCD I2C Blink pada Arduino Uno di Tinkercad" class="bukti-img" onerror="this.alt='Gambar arduino-lcd.png belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/arduino-lcd.png" download class="btn-download btn-primary">📥 Unduh Rangkaian (.PNG)</a>
+                                <a href="assets/docs/kode-arduino-lcd.txt" download class="btn-download btn-warning">📄 Unduh Kodingan (.TXT)</a>
                             </div>
                         </div>
                     </div>
