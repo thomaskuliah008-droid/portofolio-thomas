@@ -328,3 +328,23 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
+function lompatKeCapaian(cardId, panelId) {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+
+    const panel = document.getElementById(panelId);
+    const btn = card.querySelector('.bukti-toggle-btn');
+    const sudahTerbuka = panel && panel.classList.contains('is-open');
+
+    if (panel && btn && !sudahTerbuka) {
+        toggleBukti(panelId, btn);
+    }
+
+    setTimeout(() => {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('highlight-target');
+        void card.offsetWidth;
+        card.classList.add('highlight-target');
+    }, sudahTerbuka ? 0 : 140);
+}

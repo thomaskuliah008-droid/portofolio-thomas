@@ -1124,3 +1124,13 @@ body {
     transform: scale(1.12);
     transform-origin: 50% 15%;
 }
+
+.soft-card[id] {
+    scroll-margin-top: 96px;
+}
+
+.highlight-target {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    transition: outline-offset 0.3s ease;
+}

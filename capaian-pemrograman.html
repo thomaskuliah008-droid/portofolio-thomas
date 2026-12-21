@@ -126,7 +126,7 @@
                     </div>
 
                     <!-- CAPAIAN 2 -->
-                    <div class="soft-card modul-card-accent">
+                    <div id="capaian-2" class="soft-card modul-card-accent">
                         <h3>Capaian 2: Sistem Sensor &amp; Transduser Medis</h3>
                         <p>Analisis karakteristik sensor suhu, tekanan darah, dan detak jantung serta sistem kendali servo &amp; tombol.</p>
 
@@ -149,6 +149,9 @@
                             <div class="bukti-actions">
                                 <a href="assets/img/skema-tinkercad.jpg" download class="btn-download btn-primary">📥 Unduh Skema (.JPG)</a>
                                 <a href="assets/docs/kode-arduino-1.txt" download class="btn-download btn-warning">📄 Unduh Kodingan (.TXT)</a>
+                                <a href="#capaian-14" onclick="lompatKeCapaian('capaian-14', 'bukti-modul-14')" class="btn-download btn-success">
+                                    ➡️ Lihat Laporan (Capaian 14)
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -470,7 +473,7 @@
                         <div id="bukti-modul-12" class="bukti-panel">
                             <p class="bukti-desc">
                                 • Rangkaian Arduino Uno R3 dengan LCD I2C (alamat <code>32 (0x20)</code>, jalur <code>SDA</code>/<code>SCL</code> ke <code>A4</code>/<code>A5</code>) dan pemrograman blok Tinkercad
-                                • Kode C++ berbasis <code>Adafruit_LiquidCrystal.h</code> (<code>lcd_1.begin(16, 2)</code>) yang menampilkan <code>hello world</code> di baris 0 dan baris 1 dengan jeda <code>delay(1000)</code> serta <code>clear()</code>[cite: 14, 15]
+                                • Kode C++ berbasis <code>Adafruit_LiquidCrystal.h</code> (<code>lcd_1.begin(16, 2)</code>) yang menampilkan <code>hello world</code> di baris 0 dan baris 1 dengan jeda <code>delay(1000)</code> serta <code>clear()</code>
                             </p>
 
                             <div class="bukti-preview-single">
@@ -481,6 +484,72 @@
                             <div class="bukti-actions">
                                 <a href="assets/img/arduino-lcd.png" download class="btn-download btn-primary">📥 Unduh Rangkaian (.PNG)</a>
                                 <a href="assets/docs/kode-arduino-lcd.txt" download class="btn-download btn-warning">📄 Unduh Kodingan (.TXT)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 13 -->
+                    <div class="soft-card modul-card-accent">
+                        <h3>Capaian 13: Pembuatan Aplikasi Kalkulator Kesehatan &amp; Berat Badan Ideal (Bolt.new)</h3>
+                        <p>Materi pertama pemrograman berbasis bantuan AI menggunakan Bolt.new untuk membangun aplikasi web <em>Health And Ideal Body Calculator</em> (<em>Cek Kesehatanmu</em>) dengan alur <em>wizard</em> multi-langkah dan tampilan hasil di akhir</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-13" onclick="toggleBukti('bukti-modul-13', this)">
+                            <span>📂 Bukti: Prompt, Pratinjau &amp; Tautan Aplikasi</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-13" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Prompt yang digunakan:<br>
+                                <blockquote>Buatkan aku aplikasi untuk menghitung seberapa sehat dan ideal seseorang, dengan pertimbangan usia, jam tidur, tinggi, berat, kegiatan atau aktivitas harian, pekerjaan, dan hal kesukaan. Buat user interface nya terasa halus atau smooth, dan tampilkan hasilnya di akhir</blockquote>
+                                • Tautan aplikasi langsung: <a href="https://health-and-ideal-bod-zib8.bolt.host/" target="_blank" rel="noopener noreferrer">https://health-and-ideal-bod-zib8.bolt.host/</a><br>
+                                • Struktur hasil di Bolt.new mencakup mesin hitung skor kesehatan (<code>src/lib/health.ts</code>), <em>wizard</em> multi-langkah (<code>Wizard.tsx</code>, <code>WizardFlow.tsx</code>), animasi (<code>Animations.tsx</code>), layar hasil (<code>ResultScreen.tsx</code>), serta integrasi riwayat Supabase (<code>src/lib/supabase.ts</code>)<br>
+                                • <em>Catatan kredibilitas (untuk dosen):</em> kalkulator kesehatan &amp; berat badan ideal bersifat skrining/edukasi umum (bukan diagnosis medis), sehingga kepercayaannya bergantung pada kejelasan rumus BMI/BMR, batas rujukan, dan transparansi bobot faktor gaya hidup.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Workspace &amp; Aplikasi (Bolt.new):</p>
+                                <img src="assets/img/bolt-kode.png" alt="Tangkapan layar workspace Bolt.new dan aplikasi Health And Ideal Body Calculator" class="bukti-img" onerror="this.alt='Gambar bolt-kode.jpg belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/bolt-kode.png" download class="btn-download btn-primary">📥 Unduh Tangkapan Layar (.PNG)</a>
+                                <a href="https://health-and-ideal-bod-zib8.bolt.host/" target="_blank" rel="noopener noreferrer" class="btn-download btn-success">🌐 Buka Aplikasi di Browser</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 14 -->
+                    <div id="capaian-14" class="soft-card modul-card-accent">
+                        <h3>Capaian 14: Laporan Lengkap Simulasi Kalibrasi &amp; Kendali Servo (Tindak Lanjut Capaian 2)</h3>
+                        <p>Laporan teknis (<code>Laporan Tinkercad - Thomas.pdf</code>) yang menguraikan kelanjutan dari <strong>Capaian 2</strong>: perancangan simulasi kalibrasi Arduino Uno R3 dengan LCD I2C (<code>0x20</code>), 4 tombol (pin 2, 4, 5, 6), 3 LED indikator (merah pin 9, kuning pin 3, hijau pin 11), serta 2 motor servo (Servo A pin 13, Servo B pin 12) lengkap dengan skematik, <em>wiring</em>, daftar komponen, dan logika blok.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-14" onclick="toggleBukti('bukti-modul-14', this)">
+                            <span>📂 Bukti: Ringkasan Laporan &amp; Unduh PDF</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-14" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Kaitan dengan Capaian 2 &amp; Isi Laporan:</strong><br>
+                                • Jika Capaian 2 berfungsi sebagai ringkasan awal simulasi Tinkercad, laporan ini mendokumentasikan alur interaksi penuhnya: kalibrasi awal kedua servo ke <code>90°</code> dengan pesan <code>KALIBRASI...</code>, urutan nyala LED merah–kuning–hijau saat tombol 1 ditekan, pergerakan Servo A ke <code>45°</code> (tombol 2), manuver berbeda Servo A (<code>120°</code>) dan Servo B (<code>45°</code>) (tombol 3), hingga <em>reset</em> kembali ke <code>90°</code> dan mematikan LED (tombol 4).<br>
+                                • Memuat 6 bagian terdokumentasi: Deskripsi Proyek, Cara Kerja, Skematik (<em>Project Pemrograman</em>), <em>Wiring</em>, Komponen (CSV/<em>component list</em>), Kode Blok, serta Pemetaan Pin Arduino.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Dokumen Laporan (6 Halaman):</p>
+                                <div class="video-placeholder">
+                                    <div class="video-icon">📑</div>
+                                    <div class="video-title">Laporan Tinkercad - Thomas.pdf</div>
+                                    <div class="video-url">Simulasi Kalibrasi, Skematik, Wiring, Daftar Komponen &amp; Kode Blok Tinkercad</div>
+                                </div>
+                            </div>
+                                <div class="bukti-actions">
+                                    <a href="assets/docs/Laporan Tinkercad - Thomas.pdf" download class="btn-download btn-primary">📥 Unduh Laporan (.PDF)</a>
+                                    <a href="#capaian-14" onclick="lompatKeCapaian('capaian-14', 'bukti-modul-14')" class="btn-download btn-success">📍 Fokus ke Capaian 14</a>
+                                    <a href="#capaian-2" onclick="lompatKeCapaian('capaian-2', 'bukti-modul-2')" class="btn-download btn-warning">⬅️ Kembali ke Capaian 2</a>
+                                </div>
                             </div>
                         </div>
                     </div>
