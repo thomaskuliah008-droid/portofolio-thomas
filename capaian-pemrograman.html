@@ -157,7 +157,7 @@
                     </div>
 
                     <!-- CAPAIAN 3 -->
-                    <div class="soft-card modul-card-accent">
+                    <div id="capaian-3" class="soft-card modul-card-accent">
                         <h3>Capaian 3: Antarmuka Aplikasi &amp; Pemrosesan Sinyal Tanda Vital</h3>
                         <p>Perancangan antarmuka pengguna aplikasi tensimeter digital (SYS, DIA, Pulse) serta logika timer dan pembaruan nilai pada MIT App Inventor.</p>
 
@@ -187,6 +187,9 @@
                             <div class="bukti-actions">
                                 <a href="assets/img/mit-tensi.png" download class="btn-download btn-primary">📥 Unduh Desain UI (.PNG)</a>
                                 <a href="assets/img/blocks.png" download class="btn-download btn-success">🧩 Unduh Diagram Blok (.PNG)</a>
+                                <a href="#capaian-16" onclick="lompatKeCapaian('capaian-16', 'bukti-modul-16')" class="btn-download btn-warning">
+                                    ➡️ Lihat Laporan (Capaian 16)
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -550,6 +553,70 @@
                                     <a href="#capaian-14" onclick="lompatKeCapaian('capaian-14', 'bukti-modul-14')" class="btn-download btn-success">📍 Fokus ke Capaian 14</a>
                                     <a href="#capaian-2" onclick="lompatKeCapaian('capaian-2', 'bukti-modul-2')" class="btn-download btn-warning">⬅️ Kembali ke Capaian 2</a>
                                 </div>
+                            </div>
+                        </div>
+
+                    <!-- CAPAIAN 15 -->
+                    <div id="capaian-15" class="soft-card modul-card-accent">
+                        <h3>Capaian 15: Aplikasi Pemantau Kesehatan Pribadi — HealthTrack (Bolt.new)</h3>
+                        <p>Pengembangan aplikasi web <em>HealthTrack</em> (Vite + React + TS) di Bolt.new untuk mengecek tingkat kesehatan pengguna berdasarkan profil, antropometri, dan kebiasaan harian, lengkap dengan tab <em>Input Data</em> dan <em>Riwayat</em>.</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-15" onclick="toggleBukti('bukti-modul-15', this)">
+                            <span>📂 Bukti: Pratinjau &amp; Tautan Aplikasi HealthTrack</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-15" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Rincian Isi Bukti:</strong><br>
+                                • Pertimbangan input yang tertera: Nama, Usia (tahun), Jenis Kelamin, Tinggi (cm), Berat (kg), Tingkat Aktivitas Seharian, Rata-rata Tidur (jam/malam), Asupan Air (liter/hari), Tingkat Stres (skala 1–5), serta opsi Merokok dan Konsumsi Alkohol[cite: 14].<br>
+                                • Tautan aplikasi langsung: <a href="https://health-tracking-appl-eap9.bolt.host" target="_blank" rel="noopener noreferrer">https://health-tracking-appl-eap9.bolt.host</a>[cite: 14]<br>
+                                • <em>Catatan kredibilitas (untuk dosen):</em> bersifat skrining gaya hidup &amp; edukasi umum (bukan alat diagnosis medis), sehingga keakuratannya bergantung pada kejelasan rumus penilaian dan batas rujukan yang dipakai.
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Antarmuka HealthTrack (Bolt.new):</p>
+                                <img src="assets/img/bolt-kode-2.jpg" alt="Tangkapan layar aplikasi HealthTrack - Pemantau Kesehatan Pribadi di Bolt.new" class="bukti-img" onerror="this.alt='Gambar bolt-kode-2.jpg belum tersedia'; this.style.display='none';">
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/img/bolt-kode-2.jpg" download class="btn-download btn-primary">📥 Unduh Tangkapan Layar (.JPG)</a>
+                                <a href="https://health-tracking-appl-eap9.bolt.host" target="_blank" rel="noopener noreferrer" class="btn-download btn-success">🌐 Buka Aplikasi di Browser</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CAPAIAN 16 -->
+                    <div id="capaian-16" class="soft-card modul-card-accent">
+                        <h3>Capaian 16: Laporan Program Tensimeter Digital BP-A (Tindak Lanjut Capaian 3)</h3>
+                        <p>Laporan 4 halaman (<code>Laporan Program Tensimeter Digital BP-A.pdf</code>) yang menguraikan latar belakang, alasan desain referensi Omron, tangkapan layar antarmuka, blok MIT App Inventor, serta hasil uji di HP[cite: 3, 4, 5, 6].</p>
+
+                        <button type="button" class="bukti-toggle-btn" aria-expanded="false" aria-controls="bukti-modul-16" onclick="toggleBukti('bukti-modul-16', this)">
+                            <span>📂 Bukti: Ringkasan Laporan &amp; Unduh PDF</span>
+                            <span class="arrow">▼</span>
+                        </button>
+
+                        <div id="bukti-modul-16" class="bukti-panel">
+                            <p class="bukti-desc">
+                                <strong>Kaitan dengan Capaian 3 &amp; Isi Laporan:</strong><br>
+                                • Melanjutkan <strong>Capaian 3</strong> dengan dokumentasi desain tensimeter digital berbasis MIT App Inventor yang mengacu pada Omron (SYS, DIA, Pulse, ON/OFF, START, STOP)[cite: 3, 4, 5, 7].<br>
+                                • Memuat blok <code>power</code> (klik &amp; <em>long click</em>), <code>start</code>, <code>stop</code>, variabel <code>target_sys</code>/<code>dia</code>/<code>pulse</code>, serta <code>Clock1</code>–<code>Clock3</code> memakai <code>random integer</code> (misalnya SYS 65–130 / 118–130, DIA 50–80 / 68–80, Pulse 55–100 / 65–100)[cite: 5, 6].<br>
+                                • Menyertakan tangkapan layar hasil di HP (contoh tampilan aktif SYS 129, DIA 74, Pulse 92 serta kondisi <code>-</code> saat nonaktif)[cite: 6].
+                            </p>
+
+                            <div class="bukti-preview-single">
+                                <p class="bukti-caption">Pratinjau Dokumen Laporan (4 Halaman):</p>
+                                <div class="video-placeholder">
+                                    <div class="video-icon">📑</div>
+                                    <div class="video-title">Laporan Program Tensimeter Digital BP-A.pdf</div>
+                                    <div class="video-url">Biodata, Latar Belakang, Alasan Desain, Blok MIT App Inventor &amp; Hasil HP</div>
+                                </div>
+                            </div>
+
+                            <div class="bukti-actions">
+                                <a href="assets/docs/Laporan Program Tensimeter Digital BP-A.pdf" download class="btn-download btn-primary">📥 Unduh Laporan (.PDF)</a>
+                                <a href="#capaian-16" onclick="lompatKeCapaian('capaian-16', 'bukti-modul-16')" class="btn-download btn-success">📍 Fokus ke Capaian 16</a>
+                                <a href="#capaian-3" onclick="lompatKeCapaian('capaian-3', 'bukti-modul-3')" class="btn-download btn-warning">⬅️ Kembali ke Capaian 3</a>
                             </div>
                         </div>
                     </div>
